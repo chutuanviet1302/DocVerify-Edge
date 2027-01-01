@@ -2,10 +2,35 @@
 
 **On-Premise Receipt & Invoice OCR Extraction, Arithmetic Verification, and Human-in-the-Loop (HITL) Review System** — engineered to run 100% locally on commodity edge hardware (**NVIDIA GTX 1650 4GB VRAM** or CPU) with zero third-party API dependencies.
 
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions%20(ruff%20%2B%20pytest)-2ea44f)](#mlops--cicd)
+[![CI](https://github.com/chutuanviet1302/DocVerify-Edge/actions/workflows/ci.yml/badge.svg)](https://github.com/chutuanviet1302/DocVerify-Edge/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](#quickstart)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI%20%2B%20Pydantic%20v2-009688)](#api-endpoints)
 [![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime%20%7C%20TensorRT-blue)](#inference-optimization-benchmarks)
+[![Deploy to Render](https://img.shields.io/badge/Deploy-Render%20Blueprint-46E3B7?logo=render)](https://render.com/deploy?repo=https://github.com/chutuanviet1302/DocVerify-Edge)
+
+---
+
+## Live Demo Screenshots
+
+### 1. HITL Verification Studio — Arithmetic Cross-Check Catching a `+$3.00` Discrepancy (`NEEDS_REVIEW`)
+> Only failing fields (`Line Items`, `Total Amount`) are highlighted in **red** both on the receipt bounding boxes (left) and in the interactive JSON editor (right), while verified fields (`Merchant`, `Date`, `Subtotal`, `Tax`) stay **green**.
+
+![HITL Math Mismatch Review](docs/screenshots/01_hitl_math_mismatch.png)
+
+### 2. Multilingual & Multi-Currency Auto-Approval — Vietnamese Receipt (`209,520 VND` · `AUTO_APPROVED`)
+> Automatic currency detection (`USD`, `VND`, `JPY`, `IDR`), thousand-dot normalization, and instant zero-touch `AUTO_APPROVED` commit to SQL DB.
+
+![Vietnamese Receipt Auto Approved](docs/screenshots/02_vn_receipt_auto_approved.png)
+
+### 3. Real-World Benchmark Dashboard (100 Real CORD v2 Photos) & Failure Taxonomy
+> Interactive dashboard comparing PyTorch FP32, ONNX Runtime FP32, and ONNX Runtime INT8 (`-43.5%` peak RAM on CORD v2) alongside the 4-category Failure Taxonomy (`88.9%` Error Catch Rate).
+
+![Real CORD v2 Benchmark and Failure Taxonomy](docs/screenshots/03_benchmarks_cord_taxonomy.png)
+
+### 4. Learned `SpatialLayoutKIE` (ONNX Transformer) — Before vs After A/B Gain
+> Trained on **5,593 documents** (CORD v2 + HuggingFace Invoices + Multi-Layout), boosting Exact Total Accuracy from **`75.76% → 84.85%` (+9.09 pts)** on 100 unseen real CORD v2 test photos at just **`8.43 ms`** KIE latency.
+
+![SpatialLayoutKIE A/B Comparison](docs/screenshots/04_spatial_kie_ab_gain.png)
 
 ---
 

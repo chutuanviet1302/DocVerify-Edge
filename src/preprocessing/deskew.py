@@ -29,8 +29,8 @@ def _estimate_angle_from_hough(edges: np.ndarray, max_angle_deg: float) -> float
 
     angles: list[float] = []
     weights: list[float] = []
-    for line in lines[:, 0]:
-        x1, y1, x2, y2 = line
+    for line in np.asarray(lines).reshape(-1, 4):
+        x1, y1, x2, y2 = (int(v) for v in line)
         dx = float(x2 - x1)
         dy = float(y2 - y1)
         length = float(np.hypot(dx, dy))
