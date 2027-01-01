@@ -1,0 +1,51 @@
+# TensorRT & ONNX Optimization Configuration for NVIDIA GTX 1650 (4GB VRAM, Turing sm_75)
+hardware_target:
+  gpu_name: "NVIDIA GeForce GTX 1650"
+  vram_mb: 4096
+  compute_capability: "7.5"
+  max_workspace_mb: 1024
+
+onnx_export:
+  opset_version: 17
+  do_constant_folding: true
+  simplify: false
+  quantization:
+    int8_weight_type: "QInt8"
+    per_channel: false
+
+detector:
+  name: "dbnet_lite"
+  input_name: "image"
+  output_name: "prob_map"
+  dynamic_axes:
+    image:
+      0: "batch_size"
+      2: "height"
+      3: "width"
+    prob_map:
+      0: "batch_size"
+      2: "height"
+      3: "width"
+  trt_profile:
+    min_shape: [1, 3, 320, 320]
+    opt_shape: [1, 3, 640, 640]
+    max_shape: [4, 3, 960, 960]
+
+recognizer:
+  name: "parseq_lite"
+  input_name: "crop"
+  output_name: "logits"
+  dynamic_axes:
+    crop:
+      0: "batch_size"
+    logits:
+      0: "batch_size"
+  trt_profile:
+    min_shape: [1, 3, 32, 128]
+    opt_shape: [8, 3, 32, 128]
+    max_shape: [32, 3, 32, 128]
+
+calibration:
+  calibration_images_dir: "data/sample_receipts"
+  num_calibration_samples: 64
+  cache_file: "artifacts/models/int8_calibration.cache"

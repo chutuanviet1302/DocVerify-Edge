@@ -1,0 +1,1168 @@
+[
+  {
+    "receipt_id": "sample_01_coffee_clean",
+    "filename": "sample_01_coffee_clean.png",
+    "merchant_name": "TOKYO ROASTERY COFFEE",
+    "date": "2026-03-14",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "ICED LATTE",
+        "quantity": 2,
+        "unit_price": 4.5,
+        "line_total": 9.0
+      },
+      {
+        "name": "MATCHA CROISSANT",
+        "quantity": 1,
+        "unit_price": 3.75,
+        "line_total": 3.75
+      },
+      {
+        "name": "COLD BREW",
+        "quantity": 1,
+        "unit_price": 4.25,
+        "line_total": 4.25
+      }
+    ],
+    "subtotal": 17.0,
+    "tax": 1.7,
+    "discount": 0.0,
+    "total": 18.7,
+    "true_total": 18.7,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Clean standard thermal receipt."
+  },
+  {
+    "receipt_id": "sample_02_bakery_clean",
+    "filename": "sample_02_bakery_clean.png",
+    "merchant_name": "ARTISAN BREAD HOUSE",
+    "date": "2026-03-15",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "SOURDOUGH LOAF",
+        "quantity": 1,
+        "unit_price": 6.5,
+        "line_total": 6.5
+      },
+      {
+        "name": "BUTTER BRIOCHE",
+        "quantity": 2,
+        "unit_price": 3.2,
+        "line_total": 6.4
+      },
+      {
+        "name": "ESPRESSO SHOT",
+        "quantity": 1,
+        "unit_price": 2.5,
+        "line_total": 2.5
+      }
+    ],
+    "subtotal": 15.4,
+    "tax": 1.23,
+    "discount": 0.0,
+    "total": 16.63,
+    "true_total": 16.63,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Clean bakery receipt."
+  },
+  {
+    "receipt_id": "sample_03_mart_clean",
+    "filename": "sample_03_mart_clean.png",
+    "merchant_name": "GREENLEAF FRESH MART",
+    "date": "2026-03-16",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "ORGANIC MILK 1L",
+        "quantity": 2,
+        "unit_price": 3.4,
+        "line_total": 6.8
+      },
+      {
+        "name": "FREE RANGE EGGS",
+        "quantity": 1,
+        "unit_price": 4.8,
+        "line_total": 4.8
+      },
+      {
+        "name": "AVOCADO PACK",
+        "quantity": 1,
+        "unit_price": 5.2,
+        "line_total": 5.2
+      },
+      {
+        "name": "GREEK YOGURT",
+        "quantity": 2,
+        "unit_price": 2.9,
+        "line_total": 5.8
+      }
+    ],
+    "subtotal": 22.6,
+    "tax": 1.13,
+    "discount": 0.0,
+    "total": 23.73,
+    "true_total": 23.73,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Supermarket receipt with 4 items."
+  },
+  {
+    "receipt_id": "sample_04_bistro_clean",
+    "filename": "sample_04_bistro_clean.png",
+    "merchant_name": "SAKURA RAMEN BISTRO",
+    "date": "2026-03-17",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "TONKOTSU RAMEN",
+        "quantity": 2,
+        "unit_price": 12.5,
+        "line_total": 25.0
+      },
+      {
+        "name": "PORK GYOZA 6PC",
+        "quantity": 1,
+        "unit_price": 6.0,
+        "line_total": 6.0
+      },
+      {
+        "name": "GREEN TEA",
+        "quantity": 2,
+        "unit_price": 2.5,
+        "line_total": 5.0
+      }
+    ],
+    "subtotal": 36.0,
+    "tax": 3.6,
+    "discount": 0.0,
+    "total": 39.6,
+    "true_total": 39.6,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Restaurant dining receipt."
+  },
+  {
+    "receipt_id": "sample_05_pharmacy_clean",
+    "filename": "sample_05_pharmacy_clean.png",
+    "merchant_name": "METRO CARE PHARMACY",
+    "date": "2026-03-18",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "VITAMIN C 1000MG",
+        "quantity": 1,
+        "unit_price": 9.5,
+        "line_total": 9.5
+      },
+      {
+        "name": "HAND SANITIZER",
+        "quantity": 2,
+        "unit_price": 3.25,
+        "line_total": 6.5
+      },
+      {
+        "name": "FACIAL TISSUES",
+        "quantity": 1,
+        "unit_price": 2.0,
+        "line_total": 2.0
+      }
+    ],
+    "subtotal": 18.0,
+    "tax": 1.44,
+    "discount": 0.0,
+    "total": 19.44,
+    "true_total": 19.44,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Pharmacy receipt."
+  },
+  {
+    "receipt_id": "sample_06_books_discount",
+    "filename": "sample_06_books_discount.png",
+    "merchant_name": "KINOKUNIYA BOOKSTORE",
+    "date": "2026-03-19",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "DEEP LEARNING BOOK",
+        "quantity": 1,
+        "unit_price": 42.0,
+        "line_total": 42.0
+      },
+      {
+        "name": "NOTEBOOK A5 GRID",
+        "quantity": 2,
+        "unit_price": 4.5,
+        "line_total": 9.0
+      },
+      {
+        "name": "GEL PEN BLACK",
+        "quantity": 3,
+        "unit_price": 1.8,
+        "line_total": 5.4
+      }
+    ],
+    "subtotal": 56.4,
+    "tax": 5.64,
+    "discount": 2.4,
+    "total": 59.64,
+    "true_total": 59.64,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Bookstore receipt with loyalty discount."
+  },
+  {
+    "receipt_id": "sample_07_pos_multiline_clean",
+    "filename": "sample_07_pos_multiline_clean.png",
+    "merchant_name": "CIRCLE EDGE MART",
+    "date": "2026-03-20",
+    "currency": "USD",
+    "layout": "multiline_pos",
+    "line_items": [
+      {
+        "name": "COLD BREW BOTTLE 350ML",
+        "quantity": 2,
+        "unit_price": 3.5,
+        "line_total": 7.0
+      },
+      {
+        "name": "TERIYAKI CHICKEN ONIGIRI",
+        "quantity": 3,
+        "unit_price": 2.2,
+        "line_total": 6.6
+      },
+      {
+        "name": "SPARKLING LEMON WATER",
+        "quantity": 1,
+        "unit_price": 1.8,
+        "line_total": 1.8
+      }
+    ],
+    "subtotal": 15.4,
+    "tax": 1.54,
+    "discount": 0.0,
+    "total": 16.94,
+    "true_total": 16.94,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "2-line POS format (name on row 1, qty x unit_price & line_total on row 2)."
+  },
+  {
+    "receipt_id": "sample_08_pos_multiline_discount",
+    "filename": "sample_08_pos_multiline_discount.png",
+    "merchant_name": "URBAN GROCER MARKET",
+    "date": "2026-03-21",
+    "currency": "USD",
+    "layout": "multiline_pos",
+    "line_items": [
+      {
+        "name": "IMPORTED OLIVE OIL 500ML",
+        "quantity": 1,
+        "unit_price": 14.5,
+        "line_total": 14.5
+      },
+      {
+        "name": "WHOLE WHEAT PASTA",
+        "quantity": 2,
+        "unit_price": 3.25,
+        "line_total": 6.5
+      },
+      {
+        "name": "PARMESAN CHEESE BLOCK",
+        "quantity": 1,
+        "unit_price": 8.0,
+        "line_total": 8.0
+      }
+    ],
+    "subtotal": 29.0,
+    "tax": 2.32,
+    "discount": 2.0,
+    "total": 29.32,
+    "true_total": 29.32,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "2-line POS supermarket receipt with promo discount."
+  },
+  {
+    "receipt_id": "sample_09_pos_multiline_mismatch",
+    "filename": "sample_09_pos_multiline_mismatch.png",
+    "merchant_name": "EXPRESS CORNER POS",
+    "date": "2026-03-22",
+    "currency": "USD",
+    "layout": "multiline_pos",
+    "line_items": [
+      {
+        "name": "ENERGY DRINK CAN",
+        "quantity": 3,
+        "unit_price": 2.5,
+        "line_total": 7.5
+      },
+      {
+        "name": "PROTEIN BAR CHOC",
+        "quantity": 2,
+        "unit_price": 3.0,
+        "line_total": 6.0
+      }
+    ],
+    "subtotal": 13.5,
+    "tax": 1.35,
+    "discount": 0.0,
+    "total": 16.85,
+    "true_total": 14.85,
+    "degradation": "math_mismatch",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "2-line POS receipt with +$2.00 arithmetic error caught by business rules."
+  },
+  {
+    "receipt_id": "sample_10_table4col_clean",
+    "filename": "sample_10_table4col_clean.png",
+    "merchant_name": "APEX HARDWARE SUPPLY",
+    "date": "2026-03-23",
+    "currency": "USD",
+    "layout": "table_4col",
+    "line_items": [
+      {
+        "name": "USB-C CABLE 2M",
+        "quantity": 2,
+        "unit_price": 11.5,
+        "line_total": 23.0
+      },
+      {
+        "name": "HDMI ADAPTER 4K",
+        "quantity": 1,
+        "unit_price": 18.0,
+        "line_total": 18.0
+      },
+      {
+        "name": "THERMAL PASTE",
+        "quantity": 2,
+        "unit_price": 6.5,
+        "line_total": 13.0
+      }
+    ],
+    "subtotal": 54.0,
+    "tax": 5.4,
+    "discount": 0.0,
+    "total": 59.4,
+    "true_total": 59.4,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "4-column structured table layout (ITEM | QTY | UNIT | TOTAL)."
+  },
+  {
+    "receipt_id": "sample_11_table4col_office",
+    "filename": "sample_11_table4col_office.png",
+    "merchant_name": "MUJI OFFICE DEPOT",
+    "date": "2026-03-24",
+    "currency": "USD",
+    "layout": "table_4col",
+    "line_items": [
+      {
+        "name": "DESK ORGANIZER",
+        "quantity": 1,
+        "unit_price": 15.0,
+        "line_total": 15.0
+      },
+      {
+        "name": "STICKY NOTES PACK",
+        "quantity": 3,
+        "unit_price": 2.5,
+        "line_total": 7.5
+      },
+      {
+        "name": "HIGHLIGHTER SET",
+        "quantity": 2,
+        "unit_price": 4.25,
+        "line_total": 8.5
+      }
+    ],
+    "subtotal": 31.0,
+    "tax": 3.1,
+    "discount": 0.0,
+    "total": 34.1,
+    "true_total": 34.1,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "4-column retail table receipt."
+  },
+  {
+    "receipt_id": "sample_12_vn_cafe_clean",
+    "filename": "sample_12_vn_cafe_clean.png",
+    "merchant_name": "PHUC LONG COFFEE & TEA",
+    "date": "2026-03-25",
+    "currency": "VND",
+    "layout": "vn_receipt",
+    "line_items": [
+      {
+        "name": "TRA DAO CAM SA",
+        "quantity": 2,
+        "unit_price": 55000.0,
+        "line_total": 110000.0
+      },
+      {
+        "name": "CA PHE SUA DA",
+        "quantity": 1,
+        "unit_price": 39000.0,
+        "line_total": 39000.0
+      },
+      {
+        "name": "BANH TIRAMISU",
+        "quantity": 1,
+        "unit_price": 45000.0,
+        "line_total": 45000.0
+      }
+    ],
+    "subtotal": 194000.0,
+    "tax": 15520.0,
+    "discount": 0.0,
+    "total": 209520.0,
+    "true_total": 209520.0,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Vietnamese cafe receipt with VND thousand-dot formatting and 8% VAT."
+  },
+  {
+    "receipt_id": "sample_13_vn_mart_clean",
+    "filename": "sample_13_vn_mart_clean.png",
+    "merchant_name": "WINMART SIEU THI TIEN LOI",
+    "date": "2026-03-26",
+    "currency": "VND",
+    "layout": "vn_receipt",
+    "line_items": [
+      {
+        "name": "SUA TUOI VINAMILK 1L",
+        "quantity": 2,
+        "unit_price": 34000.0,
+        "line_total": 68000.0
+      },
+      {
+        "name": "TRUNG GA SACH 10Q",
+        "quantity": 1,
+        "unit_price": 38000.0,
+        "line_total": 38000.0
+      },
+      {
+        "name": "BANH MI SANDWICH",
+        "quantity": 1,
+        "unit_price": 24000.0,
+        "line_total": 24000.0
+      }
+    ],
+    "subtotal": 130000.0,
+    "tax": 10400.0,
+    "discount": 10000.0,
+    "total": 130400.0,
+    "true_total": 130400.0,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Vietnamese supermarket receipt with VND currency, VAT, and discount."
+  },
+  {
+    "receipt_id": "sample_14_vn_math_mismatch",
+    "filename": "sample_14_vn_math_mismatch.png",
+    "merchant_name": "COM TAM CALI EXPRESS",
+    "date": "2026-03-27",
+    "currency": "VND",
+    "layout": "vn_receipt",
+    "line_items": [
+      {
+        "name": "COM SUON BI CHA",
+        "quantity": 2,
+        "unit_price": 65000.0,
+        "line_total": 130000.0
+      },
+      {
+        "name": "CANH KHO QUA",
+        "quantity": 1,
+        "unit_price": 25000.0,
+        "line_total": 25000.0
+      },
+      {
+        "name": "TRA DA CHANH",
+        "quantity": 2,
+        "unit_price": 15000.0,
+        "line_total": 30000.0
+      }
+    ],
+    "subtotal": 185000.0,
+    "tax": 14800.0,
+    "discount": 0.0,
+    "total": 215000.0,
+    "true_total": 199800.0,
+    "degradation": "math_mismatch",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Vietnamese receipt with VND arithmetic mismatch caught by verifier."
+  },
+  {
+    "receipt_id": "sample_15_jp_konbini_clean",
+    "filename": "sample_15_jp_konbini_clean.png",
+    "merchant_name": "SEVEN-ELEVEN SHIBUYA",
+    "date": "2026-03-28",
+    "currency": "JPY",
+    "layout": "jp_receipt",
+    "line_items": [
+      {
+        "name": "SALMON ONIGIRI",
+        "quantity": 2,
+        "unit_price": 160.0,
+        "line_total": 320.0
+      },
+      {
+        "name": "MATCHA LATTE PET",
+        "quantity": 1,
+        "unit_price": 180.0,
+        "line_total": 180.0
+      },
+      {
+        "name": "CHICKEN BENTO",
+        "quantity": 1,
+        "unit_price": 580.0,
+        "line_total": 580.0
+      }
+    ],
+    "subtotal": 1080.0,
+    "tax": 108.0,
+    "discount": 0.0,
+    "total": 1188.0,
+    "true_total": 1188.0,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Japanese convenience store receipt with JPY (\u00a5) & bilingual labels."
+  },
+  {
+    "receipt_id": "sample_16_jp_ramen_clean",
+    "filename": "sample_16_jp_ramen_clean.png",
+    "merchant_name": "ICHIRAN RAMEN SHINJUKU",
+    "date": "2026-03-29",
+    "currency": "JPY",
+    "layout": "jp_receipt",
+    "line_items": [
+      {
+        "name": "TONKOTSU RAMEN",
+        "quantity": 2,
+        "unit_price": 980.0,
+        "line_total": 1960.0
+      },
+      {
+        "name": "EXTRA CHASHU",
+        "quantity": 1,
+        "unit_price": 260.0,
+        "line_total": 260.0
+      },
+      {
+        "name": "MATCHA PUDDING",
+        "quantity": 1,
+        "unit_price": 380.0,
+        "line_total": 380.0
+      }
+    ],
+    "subtotal": 2600.0,
+    "tax": 260.0,
+    "discount": 0.0,
+    "total": 2860.0,
+    "true_total": 2860.0,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Japanese restaurant receipt (JPY \u00a5, \u5408\u8a08/\u6d88\u8cbb\u7a0e)."
+  },
+  {
+    "receipt_id": "sample_17_vat_b2b_invoice",
+    "filename": "sample_17_vat_b2b_invoice.png",
+    "merchant_name": "TECHBRIDGE SOLUTIONS JSC",
+    "date": "2026-03-30",
+    "currency": "USD",
+    "layout": "vat_invoice",
+    "line_items": [
+      {
+        "name": "GPU SERVER RENTAL",
+        "quantity": 1,
+        "unit_price": 320.0,
+        "line_total": 320.0
+      },
+      {
+        "name": "EDGE CAMERA KIT",
+        "quantity": 2,
+        "unit_price": 85.0,
+        "line_total": 170.0
+      },
+      {
+        "name": "ON-PREMISE SETUP",
+        "quantity": 1,
+        "unit_price": 110.0,
+        "line_total": 110.0
+      }
+    ],
+    "subtotal": 600.0,
+    "tax": 60.0,
+    "discount": 0.0,
+    "total": 660.0,
+    "true_total": 660.0,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "B2B VAT invoice with bordered table header and tax registration number."
+  },
+  {
+    "receipt_id": "sample_18_skewed_10deg",
+    "filename": "sample_18_skewed_10deg.png",
+    "merchant_name": "HARBOR COFFEE LAB",
+    "date": "2026-03-26",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "FLAT WHITE",
+        "quantity": 2,
+        "unit_price": 4.2,
+        "line_total": 8.4
+      },
+      {
+        "name": "BANANA BREAD",
+        "quantity": 1,
+        "unit_price": 3.6,
+        "line_total": 3.6
+      }
+    ],
+    "subtotal": 12.0,
+    "tax": 1.2,
+    "discount": 0.0,
+    "total": 13.2,
+    "true_total": 13.2,
+    "degradation": "skewed",
+    "skew_angle_deg": 10.5,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Phone capture tilted +10.5 deg testing OpenCV deskew recovery."
+  },
+  {
+    "receipt_id": "sample_19_skewed_17deg",
+    "filename": "sample_19_skewed_17deg.png",
+    "merchant_name": "SHIBUYA NOODLE BAR",
+    "date": "2026-03-27",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "SHOYU RAMEN",
+        "quantity": 1,
+        "unit_price": 11.0,
+        "line_total": 11.0
+      },
+      {
+        "name": "CHICKEN KARAAGE",
+        "quantity": 1,
+        "unit_price": 7.5,
+        "line_total": 7.5
+      },
+      {
+        "name": "ICED OOLONG TEA",
+        "quantity": 1,
+        "unit_price": 2.5,
+        "line_total": 2.5
+      }
+    ],
+    "subtotal": 21.0,
+    "tax": 2.1,
+    "discount": 0.0,
+    "total": 23.1,
+    "true_total": 23.1,
+    "degradation": "skewed",
+    "skew_angle_deg": -16.5,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Severely tilted receipt (-16.5 deg > 15 deg warning threshold)."
+  },
+  {
+    "receipt_id": "sample_20_perspective_3d_warp",
+    "filename": "sample_20_perspective_3d_warp.png",
+    "merchant_name": "SKYLINE ROASTERS",
+    "date": "2026-03-31",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "POUR OVER V60",
+        "quantity": 1,
+        "unit_price": 6.0,
+        "line_total": 6.0
+      },
+      {
+        "name": "ALMOND CROISSANT",
+        "quantity": 2,
+        "unit_price": 3.5,
+        "line_total": 7.0
+      },
+      {
+        "name": "OAT LATTE",
+        "quantity": 1,
+        "unit_price": 5.0,
+        "line_total": 5.0
+      }
+    ],
+    "subtotal": 18.0,
+    "tax": 1.8,
+    "discount": 0.0,
+    "total": 19.8,
+    "true_total": 19.8,
+    "degradation": "perspective_3d",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "3D perspective angled phone photo on dark desk surface."
+  },
+  {
+    "receipt_id": "sample_21_fold_crease",
+    "filename": "sample_21_fold_crease.png",
+    "merchant_name": "SUNRISE CORNER DELI",
+    "date": "2026-04-01",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "TURKEY CLUB WRAP",
+        "quantity": 1,
+        "unit_price": 8.5,
+        "line_total": 8.5
+      },
+      {
+        "name": "ORANGE JUICE",
+        "quantity": 1,
+        "unit_price": 3.5,
+        "line_total": 3.5
+      },
+      {
+        "name": "FRUIT SALAD CUP",
+        "quantity": 1,
+        "unit_price": 4.0,
+        "line_total": 4.0
+      }
+    ],
+    "subtotal": 16.0,
+    "tax": 1.28,
+    "discount": 0.0,
+    "total": 17.28,
+    "true_total": 17.28,
+    "degradation": "fold_crease",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Pocket-folded thermal receipt with horizontal crease shadow."
+  },
+  {
+    "receipt_id": "sample_22_red_stamp_paid",
+    "filename": "sample_22_red_stamp_paid.png",
+    "merchant_name": "KYOTO MATCHA HOUSE",
+    "date": "2026-04-01",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "HOJICHA LATTE",
+        "quantity": 2,
+        "unit_price": 4.8,
+        "line_total": 9.6
+      },
+      {
+        "name": "MOCHI TRIO",
+        "quantity": 1,
+        "unit_price": 5.4,
+        "line_total": 5.4
+      }
+    ],
+    "subtotal": 15.0,
+    "tax": 1.5,
+    "discount": 0.0,
+    "total": 16.5,
+    "true_total": 16.5,
+    "degradation": "red_stamp",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Receipt with translucent red 'PAID' stamp over summary region."
+  },
+  {
+    "receipt_id": "sample_23_blur_mild",
+    "filename": "sample_23_blur_mild.png",
+    "merchant_name": "CITY EXPRESS MARKET",
+    "date": "2026-03-28",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "MINERAL WATER",
+        "quantity": 3,
+        "unit_price": 1.5,
+        "line_total": 4.5
+      },
+      {
+        "name": "CHICKEN SANDWICH",
+        "quantity": 1,
+        "unit_price": 6.5,
+        "line_total": 6.5
+      },
+      {
+        "name": "DARK CHOCOLATE",
+        "quantity": 1,
+        "unit_price": 3.0,
+        "line_total": 3.0
+      }
+    ],
+    "subtotal": 14.0,
+    "tax": 1.12,
+    "discount": 0.0,
+    "total": 15.12,
+    "true_total": 15.12,
+    "degradation": "blur",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Out-of-focus / motion blur receipt triggering Laplacian blur alert."
+  },
+  {
+    "receipt_id": "sample_24_blur_heavy",
+    "filename": "sample_24_blur_heavy.png",
+    "merchant_name": "MIDNIGHT CONV STORE",
+    "date": "2026-03-29",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "ONIGIRI SALMON",
+        "quantity": 2,
+        "unit_price": 2.2,
+        "line_total": 4.4
+      },
+      {
+        "name": "CANNED COFFEE",
+        "quantity": 1,
+        "unit_price": 1.8,
+        "line_total": 1.8
+      },
+      {
+        "name": "CUP NOODLES",
+        "quantity": 1,
+        "unit_price": 2.8,
+        "line_total": 2.8
+      }
+    ],
+    "subtotal": 9.0,
+    "tax": 0.9,
+    "discount": 0.0,
+    "total": 9.9,
+    "true_total": 9.9,
+    "degradation": "blur",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Heavily blurred mobile capture (Motion/Focus Blur class)."
+  },
+  {
+    "receipt_id": "sample_25_shadow_lowcontrast",
+    "filename": "sample_25_shadow_lowcontrast.png",
+    "merchant_name": "THERMAL EXPRESS CAFE",
+    "date": "2026-03-30",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "AMERICANO HOT",
+        "quantity": 2,
+        "unit_price": 3.5,
+        "line_total": 7.0
+      },
+      {
+        "name": "CHEESE DANISH",
+        "quantity": 1,
+        "unit_price": 4.0,
+        "line_total": 4.0
+      }
+    ],
+    "subtotal": 11.0,
+    "tax": 1.1,
+    "discount": 0.0,
+    "total": 12.1,
+    "true_total": 12.1,
+    "degradation": "shadow",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Uneven lighting shadow + faded ink testing CLAHE illumination normalization."
+  },
+  {
+    "receipt_id": "sample_26_faded_thermal",
+    "filename": "sample_26_faded_thermal.png",
+    "merchant_name": "QUICKPRINT STATIONERY",
+    "date": "2026-03-31",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "A4 PAPER REAM",
+        "quantity": 1,
+        "unit_price": 7.2,
+        "line_total": 7.2
+      },
+      {
+        "name": "BALLPOINT BOX",
+        "quantity": 1,
+        "unit_price": 5.8,
+        "line_total": 5.8
+      },
+      {
+        "name": "STAPLER MINI",
+        "quantity": 1,
+        "unit_price": 4.0,
+        "line_total": 4.0
+      }
+    ],
+    "subtotal": 17.0,
+    "tax": 1.36,
+    "discount": 0.0,
+    "total": 18.36,
+    "true_total": 18.36,
+    "degradation": "shadow",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Faded thermal receipt (Low Contrast / Shadow class)."
+  },
+  {
+    "receipt_id": "sample_27_math_mismatch",
+    "filename": "sample_27_math_mismatch.png",
+    "merchant_name": "DOWNTOWN GRILL HOUSE",
+    "date": "2026-04-01",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "RIBEYE STEAK",
+        "quantity": 1,
+        "unit_price": 28.0,
+        "line_total": 28.0
+      },
+      {
+        "name": "CAESAR SALAD",
+        "quantity": 1,
+        "unit_price": 9.5,
+        "line_total": 9.5
+      },
+      {
+        "name": "SPARKLING WATER",
+        "quantity": 2,
+        "unit_price": 3.25,
+        "line_total": 6.5
+      }
+    ],
+    "subtotal": 44.0,
+    "tax": 4.4,
+    "discount": 0.0,
+    "total": 51.4,
+    "true_total": 48.4,
+    "degradation": "math_mismatch",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Arithmetic mismatch (+$3.00 overcharge) caught by cross-check rule."
+  },
+  {
+    "receipt_id": "sample_28_symbol_confusion",
+    "filename": "sample_28_symbol_confusion.png",
+    "merchant_name": "METRO HARDWARE DEPOT",
+    "date": "2026-04-02",
+    "currency": "USD",
+    "layout": "standard",
+    "line_items": [
+      {
+        "name": "LED BULB 10W",
+        "quantity": 2,
+        "unit_price": 5.0,
+        "line_total": 10.0
+      },
+      {
+        "name": "POWER STRIP 6M",
+        "quantity": 1,
+        "unit_price": 14.0,
+        "line_total": 14.0
+      },
+      {
+        "name": "AA BATTERY PACK",
+        "quantity": 1,
+        "unit_price": 6.0,
+        "line_total": 6.0
+      }
+    ],
+    "subtotal": 30.0,
+    "tax": 3.0,
+    "discount": 0.0,
+    "total": 33.8,
+    "true_total": 33.0,
+    "degradation": "symbol_noise",
+    "skew_angle_deg": 0.0,
+    "expected_status": "NEEDS_REVIEW",
+    "notes": "Thermal smudge & digit confusion caught by arithmetic cross-check."
+  },
+  {
+    "receipt_id": "sample_29_pdf_invoice",
+    "filename": "sample_29_pdf_invoice.pdf",
+    "merchant_name": "CLOUD EDGE HARDWARE INC.",
+    "date": "2026-04-03",
+    "currency": "USD",
+    "layout": "pdf_invoice",
+    "line_items": [
+      {
+        "name": "JETSON ORIN NANO KIT",
+        "quantity": 1,
+        "unit_price": 249.0,
+        "line_total": 249.0
+      },
+      {
+        "name": "NVME SSD 512GB",
+        "quantity": 2,
+        "unit_price": 45.5,
+        "line_total": 91.0
+      },
+      {
+        "name": "USB CAMERA 1080P",
+        "quantity": 1,
+        "unit_price": 32.0,
+        "line_total": 32.0
+      }
+    ],
+    "subtotal": 372.0,
+    "tax": 37.2,
+    "discount": 0.0,
+    "total": 409.2,
+    "true_total": 409.2,
+    "degradation": "clean",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "PDF invoice rendered via pypdfium2 at 200 DPI."
+  },
+  {
+    "receipt_id": "sample_30_real_cord",
+    "filename": "sample_30_real_cord_cord_test_0001.png",
+    "merchant_name": "Real CORD Photo (cord_test_0001)",
+    "date": null,
+    "currency": "IDR",
+    "layout": "cord_real",
+    "line_items": [
+      {
+        "name": "J.STB PROMO",
+        "quantity": 1,
+        "unit_price": 17500.0,
+        "line_total": 17500.0
+      },
+      {
+        "name": "Y.B.BAT",
+        "quantity": 1,
+        "unit_price": 46000.0,
+        "line_total": 46000.0
+      },
+      {
+        "name": "Y.BASO PROM",
+        "quantity": 1,
+        "unit_price": 27500.0,
+        "line_total": 27500.0
+      }
+    ],
+    "subtotal": null,
+    "tax": 0.0,
+    "discount": 0.0,
+    "total": 91000.0,
+    "true_total": 91000.0,
+    "degradation": "cord_real",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Real photographed store receipt from CORD v2 (cord_test_0001)."
+  },
+  {
+    "receipt_id": "sample_31_real_cord",
+    "filename": "sample_31_real_cord_cord_test_0004.png",
+    "merchant_name": "Real CORD Photo (cord_test_0004)",
+    "date": null,
+    "currency": "IDR",
+    "layout": "cord_real",
+    "line_items": [
+      {
+        "name": "ICE BLACKCOFFE",
+        "quantity": 2,
+        "unit_price": 41000.0,
+        "line_total": 82000.0
+      },
+      {
+        "name": "AVOCADO COFFEE",
+        "quantity": 1,
+        "unit_price": 61000.0,
+        "line_total": 61000.0
+      },
+      {
+        "name": "CHIKEN KATSU FF",
+        "quantity": 1,
+        "unit_price": 51000.0,
+        "line_total": 51000.0
+      }
+    ],
+    "subtotal": 194000.0,
+    "tax": 0.0,
+    "discount": 19400.0,
+    "total": 174600.0,
+    "true_total": 174600.0,
+    "degradation": "cord_real",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Real photographed store receipt from CORD v2 (cord_test_0004)."
+  },
+  {
+    "receipt_id": "sample_32_real_cord",
+    "filename": "sample_32_real_cord_cord_test_0006.png",
+    "merchant_name": "Real CORD Photo (cord_test_0006)",
+    "date": null,
+    "currency": "IDR",
+    "layout": "cord_real",
+    "line_items": [
+      {
+        "name": "EGG TART",
+        "quantity": 1,
+        "unit_price": 13000.0,
+        "line_total": 13000.0
+      },
+      {
+        "name": "CHOCO CUS ARD PASTRY",
+        "quantity": 2,
+        "unit_price": 12000.0,
+        "line_total": 24000.0
+      },
+      {
+        "name": "REDBEAN BREAD",
+        "quantity": 1,
+        "unit_price": 9000.0,
+        "line_total": 9000.0
+      }
+    ],
+    "subtotal": null,
+    "tax": 0.0,
+    "discount": 0.0,
+    "total": 46000.0,
+    "true_total": 46000.0,
+    "degradation": "cord_real",
+    "skew_angle_deg": 0.0,
+    "expected_status": "AUTO_APPROVED",
+    "notes": "Real photographed store receipt from CORD v2 (cord_test_0006)."
+  }
+]

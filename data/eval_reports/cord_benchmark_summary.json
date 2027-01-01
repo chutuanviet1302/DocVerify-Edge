@@ -1,0 +1,144 @@
+{
+  "suite_name": "cord_v2_100",
+  "timestamp_utc": "2027-01-01 03:56:52 UTC",
+  "num_samples": 100,
+  "hardware": {
+    "os": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "torch_version": "2.3.1+cpu",
+    "cuda_available": false,
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "gpu_vram_mb": 4096.0,
+    "ort_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "device_label": "NVIDIA GeForce GTX 1650 (CPU Runtime)"
+  },
+  "roi_metrics": {
+    "num_documents": 100,
+    "cer": 0.359,
+    "wer": 0.5418,
+    "entity_precision": 0.5845,
+    "entity_recall": 0.5718,
+    "entity_f1": 57.81,
+    "auto_approval_rate": 14.0,
+    "needs_review_rate": 86.0,
+    "error_catch_rate": 86.59,
+    "false_alarm_rate": 83.33,
+    "total_exact_accuracy": 84.85,
+    "avg_kie_latency_ms": 8.43
+  },
+  "backends": [
+    {
+      "backend": "PyTorch (Baseline)",
+      "backend_key": "pytorch_fp32",
+      "precision": "FP32",
+      "mean_latency_ms": 1454.3,
+      "p50_latency_ms": 1313.68,
+      "p95_latency_ms": 2685.94,
+      "fps": 0.69,
+      "peak_memory_mb": 972.1,
+      "cer": 0.359,
+      "wer": 0.5418,
+      "entity_f1": 57.81,
+      "auto_approval_rate": 14.0,
+      "error_catch_rate": 86.59,
+      "status": "measured"
+    },
+    {
+      "backend": "ONNX Runtime",
+      "backend_key": "onnx_fp32",
+      "precision": "FP32",
+      "mean_latency_ms": 1437.66,
+      "p50_latency_ms": 1315.13,
+      "p95_latency_ms": 2629.59,
+      "fps": 0.7,
+      "peak_memory_mb": 972.7,
+      "cer": 0.359,
+      "wer": 0.5418,
+      "entity_f1": 57.81,
+      "auto_approval_rate": 14.0,
+      "error_catch_rate": 86.59,
+      "status": "measured"
+    },
+    {
+      "backend": "ONNX Runtime (Quantized)",
+      "backend_key": "onnx_int8",
+      "precision": "INT8",
+      "mean_latency_ms": 1323.26,
+      "p50_latency_ms": 1172.53,
+      "p95_latency_ms": 2273.36,
+      "fps": 0.76,
+      "peak_memory_mb": 549.3,
+      "cer": 0.359,
+      "wer": 0.5418,
+      "entity_f1": 57.81,
+      "auto_approval_rate": 14.0,
+      "error_catch_rate": 86.59,
+      "status": "measured"
+    },
+    {
+      "backend": "TensorRT",
+      "backend_key": "trt_fp16",
+      "precision": "FP16",
+      "mean_latency_ms": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "fps": null,
+      "peak_memory_mb": null,
+      "cer": null,
+      "wer": null,
+      "entity_f1": null,
+      "auto_approval_rate": null,
+      "error_catch_rate": null,
+      "status": "Requires CUDA + TensorRT (run build_trt_engine.py)"
+    },
+    {
+      "backend": "TensorRT",
+      "backend_key": "trt_int8",
+      "precision": "INT8",
+      "mean_latency_ms": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "fps": null,
+      "peak_memory_mb": null,
+      "cer": null,
+      "wer": null,
+      "entity_f1": null,
+      "auto_approval_rate": null,
+      "error_catch_rate": null,
+      "status": "Requires CUDA + TensorRT (run build_trt_engine.py)"
+    }
+  ],
+  "neural_micro_benchmark": [
+    {
+      "model_suite": "PyTorch (DBNetLite+PARSeqLite)",
+      "precision": "FP32",
+      "mean_latency_ms": 90.03,
+      "p50_latency_ms": 90.88,
+      "p95_latency_ms": 96.79,
+      "fps": 11.11,
+      "peak_memory_mb": 338.6
+    },
+    {
+      "model_suite": "ONNX Runtime (DBNetLite+PARSeqLite)",
+      "precision": "FP32",
+      "mean_latency_ms": 62.45,
+      "p50_latency_ms": 49.19,
+      "p95_latency_ms": 111.3,
+      "fps": 16.01,
+      "peak_memory_mb": 421.6
+    },
+    {
+      "model_suite": "ONNX Runtime (DBNetLite+PARSeqLite)",
+      "precision": "INT8",
+      "mean_latency_ms": 134.88,
+      "p50_latency_ms": 116.29,
+      "p95_latency_ms": 231.34,
+      "fps": 7.41,
+      "peak_memory_mb": 429.7
+    }
+  ],
+  "kie_engine": "Hybrid SpatialLayoutKIE (ONNX Transformer, 924K params)"
+}

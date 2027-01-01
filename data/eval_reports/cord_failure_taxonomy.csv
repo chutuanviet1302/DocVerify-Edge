@@ -1,0 +1,90 @@
+receipt_id,category,blur_score,contrast_std,skew_angle_deg,predicted_status,was_caught_by_verification,reason
+cord_test_0000,Font / Symbol Confusion,1517.91,90.5,-1.28,NEEDS_REVIEW,True,"Arithmetic cross-check failed: sum(items)=60000.00 + tax=5455.00 - discount=60000.00 = 5455.00, but extracted total is 60000.00 (diff=+54545.00).; Verify line item prices against printed total."
+cord_test_0001,Motion/Focus Blur,34.17,70.28,3.75,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0002,Font / Symbol Confusion,190.39,64.31,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0003,Font / Symbol Confusion,243.19,62.82,-2.86,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0004,Font / Symbol Confusion,83.09,36.36,1.5,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0005,Font / Symbol Confusion,292.1,87.96,0.81,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0006,Font / Symbol Confusion,328.52,25.7,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0007,Font / Symbol Confusion,1166.76,56.01,1.99,NEEDS_REVIEW,True,"Subtotal (100909.00) != sum of line items (100000.00).; Arithmetic cross-check failed: sum(items)=100000.00 + tax=10091.00 - discount=0.00 = 110091.00, but extracted total is 111000.00 (diff=+909.00)."
+cord_test_0009,Low Contrast / Shadow,342.78,22.91,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0012,Font / Symbol Confusion,154.66,39.82,1.88,NEEDS_REVIEW,True,"Item '0571-1854 BLUS WANITA 120,' mismatch: 1 x 0.00 != 120000.00."
+cord_test_0013,Font / Symbol Confusion,355.51,45.69,0.12,NEEDS_REVIEW,True,Low OCR confidence (76.86% < 85%).; Low OCR confidence (0.00% < 85%).
+cord_test_0014,Low Contrast / Shadow,186.2,26.2,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0015,Font / Symbol Confusion,561.86,30.82,1.75,NEEDS_REVIEW,True,Low OCR confidence (75.63% < 85%).
+cord_test_0016,Low Contrast / Shadow,467.32,41.02,0.38,NEEDS_REVIEW,True,Low contrast / faded thermal print (std=41.0).
+cord_test_0017,Low Contrast / Shadow,112.04,35.73,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0018,Font / Symbol Confusion,498.57,57.22,-0.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0019,Low Contrast / Shadow,140.36,33.98,2.65,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0020,Font / Symbol Confusion,225.66,42.96,-1.51,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0021,Low Contrast / Shadow,230.22,22.34,-0.69,NEEDS_REVIEW,True,Low contrast / faded thermal print (std=22.3).
+cord_test_0022,Font / Symbol Confusion,571.61,23.97,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0023,Low Contrast / Shadow,101.56,39.99,0.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0024,Low Contrast / Shadow,852.09,19.0,0.25,NEEDS_REVIEW,True,Low contrast / faded thermal print (std=19.0).
+cord_test_0025,Font / Symbol Confusion,264.88,32.51,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0026,Motion/Focus Blur,40.74,26.37,-2.16,NEEDS_REVIEW,True,Low OCR confidence (53.25% < 85%).; Image blur warning (Laplacian variance=40.7).
+cord_test_0027,Font / Symbol Confusion,311.08,50.2,-1.43,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0028,Font / Symbol Confusion,461.53,69.61,-0.96,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0029,Font / Symbol Confusion,476.6,42.04,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0030,Motion/Focus Blur,55.97,41.43,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0031,Font / Symbol Confusion,401.27,82.38,-1.8,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0033,Font / Symbol Confusion,439.93,51.99,-0.63,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0034,Font / Symbol Confusion,314.04,35.51,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0035,Motion/Focus Blur,78.29,32.08,-0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0036,Font / Symbol Confusion,327.5,51.09,-0.93,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0037,Font / Symbol Confusion,627.39,48.81,1.98,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0038,Font / Symbol Confusion,285.85,74.73,0.84,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0039,Motion/Focus Blur,27.22,47.63,-1.03,NEEDS_REVIEW,True,Low OCR confidence (79.75% < 85%).; Low OCR confidence (0.00% < 85%).
+cord_test_0040,Motion/Focus Blur,71.39,13.48,0.38,NEEDS_REVIEW,True,Image blur warning (Laplacian variance=71.4).; Low contrast / faded thermal print (std=13.5).
+cord_test_0041,Font / Symbol Confusion,163.58,51.12,-2.18,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0042,Font / Symbol Confusion,112.07,73.25,-1.22,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0043,Font / Symbol Confusion,286.11,74.47,0.25,NEEDS_REVIEW,True,"Arithmetic cross-check failed: sum(items)=165000.00 + tax=15000.00 - discount=0.00 = 180000.00, but extracted total is 165000.00 (diff=-15000.00).; Verify line item prices against printed total."
+cord_test_0044,Font / Symbol Confusion,244.41,55.48,-0.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0045,Font / Symbol Confusion,297.17,58.42,-3.01,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0046,Font / Symbol Confusion,264.08,52.21,-0.5,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0047,Font / Symbol Confusion,800.13,35.74,-0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0048,Font / Symbol Confusion,157.92,50.89,-0.71,NEEDS_REVIEW,True,"Subtotal (22728.00) != sum of line items (25000.00).; Arithmetic cross-check failed: sum(items)=25000.00 + tax=2272.00 - discount=0.00 = 27272.00, but extracted total is 25000.00 (diff=-2272.00)."
+cord_test_0049,Font / Symbol Confusion,776.39,38.94,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0050,Motion/Focus Blur,64.43,22.04,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0051,Font / Symbol Confusion,508.36,78.77,-0.91,NEEDS_REVIEW,True,"Low OCR confidence (50.66% < 85%).; Arithmetic cross-check failed: sum(items)=607292.00 + tax=30365.00 - discount=0.00 = 637657.00, but extracted total is 334000.00 (diff=-303657.00)."
+cord_test_0053,Font / Symbol Confusion,385.3,66.87,-0.99,NEEDS_REVIEW,True,"Low OCR confidence (83.24% < 85%).; Arithmetic cross-check failed: sum(items)=107000.00 + tax=0.00 - discount=0.00 = 107000.00, but extracted total is 123585.00 (diff=+16585.00)."
+cord_test_0054,Font / Symbol Confusion,112.45,25.63,-2.46,NEEDS_REVIEW,True,Low OCR confidence (65.89% < 85%).
+cord_test_0055,Font / Symbol Confusion,670.23,30.38,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0056,Font / Symbol Confusion,158.74,38.32,7.51,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0057,Font / Symbol Confusion,142.92,56.25,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0058,Motion/Focus Blur,31.95,32.45,-0.8,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0059,Low Contrast / Shadow,543.76,28.89,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0060,Low Contrast / Shadow,316.46,27.22,-0.96,NEEDS_REVIEW,True,Low contrast / faded thermal print (std=27.2).; Item '2x' mismatch: 2 x 12500.00 != 25060.00.
+cord_test_0061,Font / Symbol Confusion,1011.18,84.98,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0064,Motion/Focus Blur,11.08,48.23,-1.57,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0066,Motion/Focus Blur,67.91,43.74,-0.12,NEEDS_REVIEW,True,"Image blur warning (Laplacian variance=67.9).; Arithmetic cross-check failed: sum(items)=36364.00 + tax=0.00 - discount=0.00 = 36364.00, but extracted total is 40000.00 (diff=+3636.00)."
+cord_test_0067,Font / Symbol Confusion,522.52,73.61,-2.71,NEEDS_REVIEW,True,"Low confidence line item(s): '9.500,00 x1' (84.35%)."
+cord_test_0068,Font / Symbol Confusion,372.63,66.62,-1.91,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0069,Font / Symbol Confusion,325.97,75.44,0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0070,Low Contrast / Shadow,202.67,29.11,0.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0071,Font / Symbol Confusion,391.9,34.29,0.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0072,Motion/Focus Blur,73.08,21.06,2.45,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0073,Motion/Focus Blur,77.85,30.12,-0.12,NEEDS_REVIEW,True,Image blur warning (Laplacian variance=77.8).
+cord_test_0074,Font / Symbol Confusion,640.22,61.74,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0075,Low Contrast / Shadow,231.21,24.11,-0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0076,Font / Symbol Confusion,111.05,38.49,-0.25,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0078,Low Contrast / Shadow,288.42,30.73,-1.11,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0080,Font / Symbol Confusion,699.5,65.5,-2.77,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0082,Font / Symbol Confusion,506.63,38.32,-0.71,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0083,Motion/Focus Blur,30.07,31.89,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0084,Low Contrast / Shadow,362.51,23.91,-0.12,NEEDS_REVIEW,True,Low contrast / faded thermal print (std=23.9).
+cord_test_0085,Font / Symbol Confusion,692.8,79.81,3.85,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0086,Low Contrast / Shadow,496.1,25.46,-1.64,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0087,Font / Symbol Confusion,169.37,58.22,-3.12,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0088,Font / Symbol Confusion,352.13,46.01,-1.81,NEEDS_REVIEW,True,Low OCR confidence (78.49% < 85%).
+cord_test_0089,Motion/Focus Blur,34.65,32.36,1.85,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0090,Low Contrast / Shadow,185.34,25.83,0.0,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0091,Low Contrast / Shadow,209.16,23.78,0.99,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0092,Font / Symbol Confusion,844.94,52.24,-0.35,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Total amount is missing.
+cord_test_0093,Font / Symbol Confusion,104.37,42.56,-1.8,NEEDS_REVIEW,True,"Arithmetic cross-check failed: sum(items)=16363.00 + tax=0.00 - discount=0.00 = 16363.00, but extracted total is 17999.00 (diff=+1636.00).; Verify line item prices against printed total."
+cord_test_0094,Font / Symbol Confusion,146.47,37.93,-0.25,NEEDS_REVIEW,True,Low OCR confidence (76.10% < 85%).; Low OCR confidence (53.69% < 85%).
+cord_test_0095,Font / Symbol Confusion,145.04,58.96,-2.45,NEEDS_REVIEW,True,Low OCR confidence (0.00% < 85%).; Merchant name is missing.
+cord_test_0096,Font / Symbol Confusion,224.79,33.5,-2.39,NEEDS_REVIEW,True,"Arithmetic cross-check failed: sum(items)=82000.00 + tax=0.00 - discount=0.00 = 82000.00, but extracted total is 41000.00 (diff=-41000.00).; Verify line item prices against printed total."
+cord_test_0097,Font / Symbol Confusion,648.71,41.6,-1.56,NEEDS_REVIEW,True,Low OCR confidence (60.22% < 85%).; Low confidence line item(s): 'PAUNLIBLAM' (80.74%).
+cord_test_0098,Font / Symbol Confusion,621.78,73.49,-3.09,NEEDS_REVIEW,True,Low OCR confidence (81.85% < 85%).; Subtotal (215000.00) != sum of line items (156000.00).
+cord_test_0099,Font / Symbol Confusion,183.05,32.18,-0.5,NEEDS_REVIEW,True,"Arithmetic cross-check failed: sum(items)=68180.00 + tax=6818.00 - discount=0.00 = 74998.00, but extracted total is 75000.00 (diff=+2.00).; Verify line item prices against printed total."

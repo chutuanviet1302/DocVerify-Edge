@@ -1,0 +1,6 @@
+backend,precision,mean_latency_ms,p50_latency_ms,p95_latency_ms,fps,peak_memory_mb,cer,wer,entity_f1,auto_approval_rate,error_catch_rate,status
+PyTorch (Baseline),FP32,1454.3,1313.68,2685.94,0.69,972.1,0.3904,0.5808,54.24,11.0,88.89,measured
+ONNX Runtime,FP32,1437.66,1315.13,2629.59,0.7,972.7,0.3904,0.5808,54.24,11.0,88.89,measured
+ONNX Runtime (Quantized),INT8,1323.26,1172.53,2273.36,0.76,549.3,0.3904,0.5808,54.24,11.0,88.89,measured
+TensorRT,FP16,,,,,,,,,,,Requires CUDA + TensorRT (run build_trt_engine.py)
+TensorRT,INT8,,,,,,,,,,,Requires CUDA + TensorRT (run build_trt_engine.py)

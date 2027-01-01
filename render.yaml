@@ -1,0 +1,15 @@
+# One-click cloud deployment blueprint for Render.com (Free/Starter Web Service via Docker)
+services:
+  - type: web
+    name: docverify-edge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DOCVERIFY_ENV
+        value: production
+      - key: DOCVERIFY_BACKEND
+        value: onnx_fp32
+      - key: DATABASE_URL
+        value: sqlite:///./data/docverify.db

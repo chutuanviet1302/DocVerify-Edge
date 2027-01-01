@@ -1,0 +1,57 @@
+# DocVerify-Edge Main Pipeline Configuration
+app:
+  name: "DocVerify-Edge"
+  version: "1.0.0"
+  environment: "local"
+  upload_dir: "data/uploads"
+  sample_dir: "data/sample_receipts"
+  eval_dir: "data/eval_reports"
+  model_dir: "artifacts/models"
+
+preprocessing:
+  max_image_dim: 1600
+  pdf_render_dpi: 200
+  enable_deskew: true
+  deskew_max_angle_deg: 25.0
+  enable_illumination_norm: true
+  enable_denoise: true
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  blur_threshold: 80.0
+  severe_blur_threshold: 35.0
+  low_contrast_std_threshold: 32.0
+
+inference:
+  # Supported backends: "auto", "paddle", "pytorch_fp32", "onnx_fp32", "onnx_int8", "trt_fp16", "trt_int8"
+  backend: "auto"
+  device: "auto"
+  batch_size: 8
+  det_input_size: [640, 640]
+  rec_input_height: 32
+  rec_input_width: 128
+  min_text_score: 0.40
+  models:
+    det_onnx_fp32: "artifacts/models/dbnet_det_fp32.onnx"
+    det_onnx_int8: "artifacts/models/dbnet_det_int8.onnx"
+    det_trt_fp16: "artifacts/models/dbnet_det_fp16.engine"
+    det_trt_int8: "artifacts/models/dbnet_det_int8.engine"
+    rec_onnx_fp32: "artifacts/models/parseq_rec_fp32.onnx"
+    rec_onnx_int8: "artifacts/models/parseq_rec_int8.onnx"
+    rec_trt_fp16: "artifacts/models/parseq_rec_fp16.engine"
+    rec_trt_int8: "artifacts/models/parseq_rec_int8.engine"
+
+verification:
+  confidence_threshold: 0.85
+  arithmetic_tolerance: 0.01
+  require_merchant_name: true
+  require_total: true
+  require_date: false
+  max_skew_warning_deg: 15.0
+
+database:
+  # Override via DATABASE_URL env var for PostgreSQL in Docker/production
+  default_url: "sqlite:///./data/docverify.db"
+
+mlflow:
+  tracking_uri: "sqlite:///./mlruns/mlflow.db"
+  experiment_name: "docverify-edge-benchmarks"

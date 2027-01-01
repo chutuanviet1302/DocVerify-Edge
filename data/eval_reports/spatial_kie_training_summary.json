@@ -1,0 +1,184 @@
+{
+  "model_name": "SpatialLayoutKIE",
+  "parameters": 924875,
+  "device": "cpu",
+  "epochs": 16,
+  "train_docs": 5593,
+  "val_docs": 320,
+  "val_cord_docs": 100,
+  "train_time_seconds": 569.9,
+  "final_val_all": {
+    "macro_f1": 97.2,
+    "micro_f1": 97.97,
+    "num_rows_evaluated": 6340,
+    "per_class_f1": {
+      "OTHER": 98.42,
+      "MERCHANT": 89.04,
+      "DATE_META": 99.5,
+      "ITEM_LINE": 99.43,
+      "ITEM_NAME_CONT": 92.11,
+      "ITEM_PRICE_CONT": 99.27,
+      "SUBTOTAL": 98.69,
+      "TAX_SERVICE": 98.53,
+      "DISCOUNT": 97.3,
+      "TOTAL": 97.78,
+      "PAYMENT_IGNORE": 99.18
+    }
+  },
+  "final_val_cord": {
+    "macro_f1": 95.67,
+    "micro_f1": 96.87,
+    "num_rows_evaluated": 735,
+    "per_class_f1": {
+      "OTHER": 90.0,
+      "MERCHANT": 0.0,
+      "DATE_META": 0.0,
+      "ITEM_LINE": 97.77,
+      "ITEM_NAME_CONT": 98.92,
+      "ITEM_PRICE_CONT": 97.87,
+      "SUBTOTAL": 96.45,
+      "TAX_SERVICE": 96.72,
+      "DISCOUNT": 86.96,
+      "TOTAL": 97.98,
+      "PAYMENT_IGNORE": 98.34
+    }
+  },
+  "onnx_export": {
+    "fp32_path": "D:\\Program Files\\Downloads\\work 2027\\project\\DocVerify\\artifacts\\models\\spatial_kie.onnx",
+    "int8_path": "D:\\Program Files\\Downloads\\work 2027\\project\\DocVerify\\artifacts\\models\\spatial_kie_int8.onnx",
+    "fp32_size_mb": 3.78,
+    "int8_size_mb": 1.08,
+    "onnx_parity_max_diff": 4.17e-06,
+    "onnx_avg_latency_ms": 1.55
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4077,
+      "val_all_macro_f1": 93.87,
+      "val_all_micro_f1": 95.39,
+      "val_cord_macro_f1": 86.41,
+      "val_cord_micro_f1": 91.29
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0851,
+      "val_all_macro_f1": 94.23,
+      "val_all_micro_f1": 95.62,
+      "val_cord_macro_f1": 90.96,
+      "val_cord_micro_f1": 93.74
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0719,
+      "val_all_macro_f1": 95.08,
+      "val_all_micro_f1": 96.56,
+      "val_cord_macro_f1": 89.06,
+      "val_cord_micro_f1": 92.38
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0629,
+      "val_all_macro_f1": 96.05,
+      "val_all_micro_f1": 97.13,
+      "val_cord_macro_f1": 92.25,
+      "val_cord_micro_f1": 94.56
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0513,
+      "val_all_macro_f1": 95.92,
+      "val_all_micro_f1": 96.88,
+      "val_cord_macro_f1": 92.44,
+      "val_cord_micro_f1": 94.69
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0459,
+      "val_all_macro_f1": 95.84,
+      "val_all_micro_f1": 96.66,
+      "val_cord_macro_f1": 92.15,
+      "val_cord_micro_f1": 94.56
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0394,
+      "val_all_macro_f1": 96.39,
+      "val_all_micro_f1": 97.24,
+      "val_cord_macro_f1": 95.08,
+      "val_cord_micro_f1": 96.33
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0315,
+      "val_all_macro_f1": 96.52,
+      "val_all_micro_f1": 97.3,
+      "val_cord_macro_f1": 94.58,
+      "val_cord_micro_f1": 96.05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0289,
+      "val_all_macro_f1": 96.6,
+      "val_all_micro_f1": 97.7,
+      "val_cord_macro_f1": 94.11,
+      "val_cord_micro_f1": 95.78
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0259,
+      "val_all_macro_f1": 96.77,
+      "val_all_micro_f1": 97.59,
+      "val_cord_macro_f1": 95.02,
+      "val_cord_micro_f1": 96.19
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.021,
+      "val_all_macro_f1": 97.0,
+      "val_all_micro_f1": 97.79,
+      "val_cord_macro_f1": 95.11,
+      "val_cord_micro_f1": 96.19
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.017,
+      "val_all_macro_f1": 97.14,
+      "val_all_micro_f1": 97.98,
+      "val_cord_macro_f1": 95.38,
+      "val_cord_micro_f1": 96.87
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0159,
+      "val_all_macro_f1": 97.07,
+      "val_all_micro_f1": 97.93,
+      "val_cord_macro_f1": 95.14,
+      "val_cord_micro_f1": 96.73
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0143,
+      "val_all_macro_f1": 97.21,
+      "val_all_micro_f1": 97.98,
+      "val_cord_macro_f1": 95.53,
+      "val_cord_micro_f1": 96.73
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.013,
+      "val_all_macro_f1": 97.25,
+      "val_all_micro_f1": 98.01,
+      "val_cord_macro_f1": 95.58,
+      "val_cord_micro_f1": 96.73
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0136,
+      "val_all_macro_f1": 97.2,
+      "val_all_micro_f1": 97.97,
+      "val_cord_macro_f1": 95.67,
+      "val_cord_micro_f1": 96.87
+    }
+  ]
+}

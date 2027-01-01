@@ -1,0 +1,914 @@
+{
+  "timestamp_utc": "2027-01-01 04:48:51 UTC",
+  "total_failure_cases": 86,
+  "summary": [
+    {
+      "category": "Motion/Focus Blur",
+      "count": 14,
+      "percentage": 16.28,
+      "caught_by_verification": 14,
+      "sample_ids": [
+        "cord_test_0001",
+        "cord_test_0026",
+        "cord_test_0030",
+        "cord_test_0035",
+        "cord_test_0039"
+      ]
+    },
+    {
+      "category": "Low Contrast / Shadow",
+      "count": 17,
+      "percentage": 19.77,
+      "caught_by_verification": 17,
+      "sample_ids": [
+        "cord_test_0009",
+        "cord_test_0014",
+        "cord_test_0016",
+        "cord_test_0017",
+        "cord_test_0019"
+      ]
+    },
+    {
+      "category": "Complex Layout / Skew",
+      "count": 0,
+      "percentage": 0.0,
+      "caught_by_verification": 0,
+      "sample_ids": []
+    },
+    {
+      "category": "Font / Symbol Confusion",
+      "count": 55,
+      "percentage": 63.95,
+      "caught_by_verification": 55,
+      "sample_ids": [
+        "cord_test_0000",
+        "cord_test_0002",
+        "cord_test_0003",
+        "cord_test_0004",
+        "cord_test_0005"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "receipt_id": "cord_test_0000",
+      "category": "Font / Symbol Confusion",
+      "reason": "Arithmetic cross-check failed: sum(items)=60000.00 + tax=5455.00 - discount=60000.00 = 5455.00, but extracted total is 60000.00 (diff=+54545.00).; Verify line item prices against printed total.",
+      "blur_score": 1517.91,
+      "contrast_std": 90.5,
+      "skew_angle_deg": -1.28,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0001",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 34.17,
+      "contrast_std": 70.28,
+      "skew_angle_deg": 3.75,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0002",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 190.39,
+      "contrast_std": 64.31,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0003",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 243.19,
+      "contrast_std": 62.82,
+      "skew_angle_deg": -2.86,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0004",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 83.09,
+      "contrast_std": 36.36,
+      "skew_angle_deg": 1.5,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0005",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 292.1,
+      "contrast_std": 87.96,
+      "skew_angle_deg": 0.81,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0006",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 328.52,
+      "contrast_std": 25.7,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0007",
+      "category": "Font / Symbol Confusion",
+      "reason": "Subtotal (100909.00) != sum of line items (100000.00).; Arithmetic cross-check failed: sum(items)=100000.00 + tax=10091.00 - discount=0.00 = 110091.00, but extracted total is 111000.00 (diff=+909.00).",
+      "blur_score": 1166.76,
+      "contrast_std": 56.01,
+      "skew_angle_deg": 1.99,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0009",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 342.78,
+      "contrast_std": 22.91,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0012",
+      "category": "Font / Symbol Confusion",
+      "reason": "Item '0571-1854 BLUS WANITA 120,' mismatch: 1 x 0.00 != 120000.00.; Verify line item prices against printed total.",
+      "blur_score": 154.66,
+      "contrast_std": 39.82,
+      "skew_angle_deg": 1.88,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0013",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (76.86% < 85%).; Low OCR confidence (0.00% < 85%).",
+      "blur_score": 355.51,
+      "contrast_std": 45.69,
+      "skew_angle_deg": 0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0014",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 186.2,
+      "contrast_std": 26.2,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0015",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (75.63% < 85%).",
+      "blur_score": 561.86,
+      "contrast_std": 30.82,
+      "skew_angle_deg": 1.75,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0016",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=41.0).",
+      "blur_score": 467.32,
+      "contrast_std": 41.02,
+      "skew_angle_deg": 0.38,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0017",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 112.04,
+      "contrast_std": 35.73,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0018",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 498.57,
+      "contrast_std": 57.22,
+      "skew_angle_deg": -0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0019",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=34.0).; Subtotal (160000.00) != sum of line items (60000.00).",
+      "blur_score": 140.36,
+      "contrast_std": 33.98,
+      "skew_angle_deg": 2.65,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0020",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 225.66,
+      "contrast_std": 42.96,
+      "skew_angle_deg": -1.51,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0021",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=22.3).",
+      "blur_score": 230.22,
+      "contrast_std": 22.34,
+      "skew_angle_deg": -0.69,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0022",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 571.61,
+      "contrast_std": 23.97,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0023",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 101.56,
+      "contrast_std": 39.99,
+      "skew_angle_deg": 0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0024",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=19.0).",
+      "blur_score": 852.09,
+      "contrast_std": 19.0,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0025",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 264.88,
+      "contrast_std": 32.51,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0026",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (53.25% < 85%).; Image blur warning (Laplacian variance=40.7).",
+      "blur_score": 40.74,
+      "contrast_std": 26.37,
+      "skew_angle_deg": -2.16,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0027",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 311.08,
+      "contrast_std": 50.2,
+      "skew_angle_deg": -1.43,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0028",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 461.53,
+      "contrast_std": 69.61,
+      "skew_angle_deg": -0.96,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0029",
+      "category": "Font / Symbol Confusion",
+      "reason": "Arithmetic cross-check failed: sum(items)=78181.00 + tax=13264.00 - discount=0.00 = 91445.00, but extracted total is 132636.00 (diff=+41191.00).; Verify line item prices against printed total.",
+      "blur_score": 476.6,
+      "contrast_std": 42.04,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0030",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 55.97,
+      "contrast_std": 41.43,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0031",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 401.27,
+      "contrast_std": 82.38,
+      "skew_angle_deg": -1.8,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0033",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 439.93,
+      "contrast_std": 51.99,
+      "skew_angle_deg": -0.63,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0034",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 314.04,
+      "contrast_std": 35.51,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0035",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 78.29,
+      "contrast_std": 32.08,
+      "skew_angle_deg": -0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0036",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 327.5,
+      "contrast_std": 51.09,
+      "skew_angle_deg": -0.93,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0037",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 627.39,
+      "contrast_std": 48.81,
+      "skew_angle_deg": 1.98,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0038",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 285.85,
+      "contrast_std": 74.73,
+      "skew_angle_deg": 0.84,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0039",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (79.75% < 85%).; Low OCR confidence (0.00% < 85%).",
+      "blur_score": 27.22,
+      "contrast_std": 47.63,
+      "skew_angle_deg": -1.03,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0040",
+      "category": "Motion/Focus Blur",
+      "reason": "Image blur warning (Laplacian variance=71.4).; Low contrast / faded thermal print (std=13.5).",
+      "blur_score": 71.39,
+      "contrast_std": 13.48,
+      "skew_angle_deg": 0.38,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0041",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 163.58,
+      "contrast_std": 51.12,
+      "skew_angle_deg": -2.18,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0042",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 112.07,
+      "contrast_std": 73.25,
+      "skew_angle_deg": -1.22,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0043",
+      "category": "Font / Symbol Confusion",
+      "reason": "Arithmetic cross-check failed: sum(items)=165000.00 + tax=15000.00 - discount=0.00 = 180000.00, but extracted total is 165000.00 (diff=-15000.00).; Verify line item prices against printed total.",
+      "blur_score": 286.11,
+      "contrast_std": 74.47,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0044",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 244.41,
+      "contrast_std": 55.48,
+      "skew_angle_deg": -0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0045",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 297.17,
+      "contrast_std": 58.42,
+      "skew_angle_deg": -3.01,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0046",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 264.08,
+      "contrast_std": 52.21,
+      "skew_angle_deg": -0.5,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0047",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 800.13,
+      "contrast_std": 35.74,
+      "skew_angle_deg": -0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0048",
+      "category": "Font / Symbol Confusion",
+      "reason": "Subtotal (22728.00) != sum of line items (25000.00).; Arithmetic cross-check failed: sum(items)=25000.00 + tax=2272.00 - discount=0.00 = 27272.00, but extracted total is 25000.00 (diff=-2272.00).",
+      "blur_score": 157.92,
+      "contrast_std": 50.89,
+      "skew_angle_deg": -0.71,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0049",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 776.39,
+      "contrast_std": 38.94,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0050",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 64.43,
+      "contrast_std": 22.04,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0051",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (50.66% < 85%).; Subtotal (303646.00) != sum of line items (261372.00).",
+      "blur_score": 508.36,
+      "contrast_std": 78.77,
+      "skew_angle_deg": -0.91,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0053",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (83.24% < 85%).",
+      "blur_score": 385.3,
+      "contrast_std": 66.87,
+      "skew_angle_deg": -0.99,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0054",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (65.89% < 85%).",
+      "blur_score": 112.45,
+      "contrast_std": 25.63,
+      "skew_angle_deg": -2.46,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0055",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 670.23,
+      "contrast_std": 30.38,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0056",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 158.74,
+      "contrast_std": 38.32,
+      "skew_angle_deg": 7.51,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0057",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 142.92,
+      "contrast_std": 56.25,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0058",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 31.95,
+      "contrast_std": 32.45,
+      "skew_angle_deg": -0.8,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0059",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 543.76,
+      "contrast_std": 28.89,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0060",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=27.2).; Item '2x' mismatch: 2 x 12500.00 != 25060.00.",
+      "blur_score": 316.46,
+      "contrast_std": 27.22,
+      "skew_angle_deg": -0.96,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0061",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 1011.18,
+      "contrast_std": 84.98,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0064",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 11.08,
+      "contrast_std": 48.23,
+      "skew_angle_deg": -1.57,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0066",
+      "category": "Motion/Focus Blur",
+      "reason": "Image blur warning (Laplacian variance=67.9).",
+      "blur_score": 67.91,
+      "contrast_std": 43.74,
+      "skew_angle_deg": -0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0067",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low confidence line item(s): '9.500,00 x1' (84.35%).",
+      "blur_score": 522.52,
+      "contrast_std": 73.61,
+      "skew_angle_deg": -2.71,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0068",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 372.63,
+      "contrast_std": 66.62,
+      "skew_angle_deg": -1.91,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0069",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 325.97,
+      "contrast_std": 75.44,
+      "skew_angle_deg": 0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0070",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=29.1).",
+      "blur_score": 202.67,
+      "contrast_std": 29.11,
+      "skew_angle_deg": 0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0071",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 391.9,
+      "contrast_std": 34.29,
+      "skew_angle_deg": 0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0072",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 73.08,
+      "contrast_std": 21.06,
+      "skew_angle_deg": 2.45,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0073",
+      "category": "Motion/Focus Blur",
+      "reason": "Image blur warning (Laplacian variance=77.8).",
+      "blur_score": 77.85,
+      "contrast_std": 30.12,
+      "skew_angle_deg": -0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0074",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 640.22,
+      "contrast_std": 61.74,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0075",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 231.21,
+      "contrast_std": 24.11,
+      "skew_angle_deg": -0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0076",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 111.05,
+      "contrast_std": 38.49,
+      "skew_angle_deg": -0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0078",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 288.42,
+      "contrast_std": 30.73,
+      "skew_angle_deg": -1.11,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0080",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 699.5,
+      "contrast_std": 65.5,
+      "skew_angle_deg": -2.77,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0082",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 506.63,
+      "contrast_std": 38.32,
+      "skew_angle_deg": -0.71,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0083",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 30.07,
+      "contrast_std": 31.89,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0084",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low contrast / faded thermal print (std=23.9).",
+      "blur_score": 362.51,
+      "contrast_std": 23.91,
+      "skew_angle_deg": -0.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0085",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 692.8,
+      "contrast_std": 79.81,
+      "skew_angle_deg": 3.85,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0086",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 496.1,
+      "contrast_std": 25.46,
+      "skew_angle_deg": -1.64,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0087",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 169.37,
+      "contrast_std": 58.22,
+      "skew_angle_deg": -3.12,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0088",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (78.49% < 85%).",
+      "blur_score": 352.13,
+      "contrast_std": 46.01,
+      "skew_angle_deg": -1.81,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0089",
+      "category": "Motion/Focus Blur",
+      "reason": "Low OCR confidence (0.00% < 85%).; Total amount is missing.",
+      "blur_score": 34.65,
+      "contrast_std": 32.36,
+      "skew_angle_deg": 1.85,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0090",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 185.34,
+      "contrast_std": 25.83,
+      "skew_angle_deg": 0.0,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0091",
+      "category": "Low Contrast / Shadow",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 209.16,
+      "contrast_std": 23.78,
+      "skew_angle_deg": 0.99,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0094",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (76.10% < 85%).; Low OCR confidence (53.69% < 85%).",
+      "blur_score": 146.47,
+      "contrast_std": 37.93,
+      "skew_angle_deg": -0.25,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0095",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (0.00% < 85%).; Merchant name is missing.",
+      "blur_score": 145.04,
+      "contrast_std": 58.96,
+      "skew_angle_deg": -2.45,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0097",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (60.22% < 85%).; Low confidence line item(s): 'PAUNLIBLAM' (80.74%).",
+      "blur_score": 648.71,
+      "contrast_std": 41.6,
+      "skew_angle_deg": -1.56,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0098",
+      "category": "Font / Symbol Confusion",
+      "reason": "Low OCR confidence (81.85% < 85%).",
+      "blur_score": 621.78,
+      "contrast_std": 73.49,
+      "skew_angle_deg": -3.09,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    },
+    {
+      "receipt_id": "cord_test_0099",
+      "category": "Font / Symbol Confusion",
+      "reason": "Arithmetic cross-check failed: sum(items)=68180.00 + tax=6818.00 - discount=0.00 = 74998.00, but extracted total is 75000.00 (diff=+2.00).; Verify line item prices against printed total.",
+      "blur_score": 183.05,
+      "contrast_std": 32.18,
+      "skew_angle_deg": -0.5,
+      "predicted_status": "NEEDS_REVIEW",
+      "was_caught_by_verification": true
+    }
+  ]
+}

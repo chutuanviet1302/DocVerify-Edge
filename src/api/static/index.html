@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocVerify-Edge — On-Premise Receipt OCR &amp; HITL Verification</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">DV</div>
+      <div>
+        <h1>DocVerify-Edge</h1>
+        <p class="subtitle">On-Premise Receipt &amp; Invoice OCR · Verification · HITL Studio</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="studio">Extract &amp; Verify</button>
+      <button class="tab" data-tab="queue">Review Queue &amp; DB</button>
+      <button class="tab" data-tab="benchmarks">Benchmarks &amp; Taxonomy</button>
+    </nav>
+    <div class="health-pill" id="health-pill">Connecting...</div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EXTRACT & VERIFY STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="ingest-bar card">
+        <div class="ingest-left">
+          <label class="upload-dropzone" id="dropzone">
+            <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.pdf" hidden />
+            <span class="upload-icon">⬆</span>
+            <span><strong>Upload Receipt / PDF</strong> or drag &amp; drop here</span>
+          </label>
+          <div class="backend-select-wrap">
+            <label for="backend-select">Inference Backend</label>
+            <select id="backend-select">
+              <option value="onnx_fp32" selected>ONNX Runtime (FP32)</option>
+              <option value="onnx_int8">ONNX Runtime (INT8 Quantized)</option>
+              <option value="pytorch_fp32">PyTorch Baseline (FP32)</option>
+              <option value="trt_fp16">TensorRT (FP16 · Auto-Fallback)</option>
+            </select>
+          </div>
+        </div>
+        <div class="samples-strip">
+          <span class="samples-label">Quick Try Samples:</span>
+          <div id="sample-chips" class="chips"></div>
+        </div>
+      </div>
+
+      <div id="loading-banner" class="loading-banner hidden">
+        <span class="spinner"></span>
+        <span>Running OpenCV Deskew &amp; CLAHE → OCR Inference → Spatial KIE → Arithmetic Verification...</span>
+      </div>
+
+      <div id="empty-state" class="empty-state card">
+        <h2>Select a sample receipt above or upload your own image / PDF</h2>
+        <p>Every document passes through OpenCV preprocessing (deskew, illumination norm, Laplacian blur check), local ONNX OCR, spatial KIE parsing, and automated arithmetic &amp; confidence routing.</p>
+      </div>
+
+      <div id="result-workspace" class="workspace hidden">
+        <!-- LEFT: RECEIPT IMAGE VIEWER -->
+        <div class="card viewer-card">
+          <div class="card-header">
+            <div>
+              <h2 id="doc-title">Receipt</h2>
+              <span class="meta-text" id="doc-subtitle"></span>
+            </div>
+            <div class="toggle-group">
+              <button class="btn-sm active" id="btn-show-annotated">Annotated (Green/Red)</button>
+              <button class="btn-sm" id="btn-show-original">Original</button>
+            </div>
+          </div>
+
+          <div class="telemetry-row" id="telemetry-row"></div>
+          <div id="warnings-box" class="warnings-box hidden"></div>
+
+          <div class="image-stage">
+            <img id="receipt-img" alt="Receipt visualization" />
+          </div>
+          <div class="legend">
+            <span><i class="dot green"></i> Verified (Conf &ge; 85% &amp; Math OK)</span>
+            <span><i class="dot red"></i> Needs Human Review (Flagged)</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: VERIFICATION + HITL FORM -->
+        <div class="card editor-card">
+          <div class="card-header">
+            <h2>Extraction &amp; Verification</h2>
+            <span id="status-badge" class="badge">—</span>
+          </div>
+
+          <div id="math-card" class="math-card"></div>
+
+          <form id="hitl-form" class="hitl-form">
+            <div class="form-grid">
+              <div class="field-group" data-field="merchant_name">
+                <label>Merchant Name <span class="conf-pill" id="conf-merchant_name"></span></label>
+                <input type="text" id="input-merchant" />
+                <small class="field-error" id="err-merchant_name"></small>
+              </div>
+              <div class="field-group" data-field="date">
+                <label>Date (YYYY-MM-DD) <span class="conf-pill" id="conf-date"></span></label>
+                <input type="text" id="input-date" placeholder="2026-03-14" />
+                <small class="field-error" id="err-date"></small>
+              </div>
+            </div>
+
+            <div class="field-group" data-field="line_items">
+              <div class="section-row">
+                <label>Line Items <span class="conf-pill" id="conf-line_items"></span></label>
+                <button type="button" class="btn-sm" id="btn-add-item">+ Add Item</button>
+              </div>
+              <small class="field-error" id="err-line_items"></small>
+              <div class="table-wrap">
+                <table class="items-table">
+                  <thead>
+                    <tr>
+                      <th>Item Name</th>
+                      <th style="width:62px">Qty</th>
+                      <th style="width:116px">Unit Price</th>
+                      <th style="width:120px">Line Total</th>
+                      <th style="width:36px"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="items-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="form-grid three-col">
+              <div class="field-group" data-field="subtotal">
+                <label>Subtotal <span class="conf-pill" id="conf-subtotal"></span></label>
+                <input type="number" step="0.01" id="input-subtotal" />
+                <small class="field-error" id="err-subtotal"></small>
+              </div>
+              <div class="field-group" data-field="tax">
+                <label>Tax <span class="conf-pill" id="conf-tax"></span></label>
+                <input type="number" step="0.01" id="input-tax" />
+                <small class="field-error" id="err-tax"></small>
+              </div>
+              <div class="field-group" data-field="discount">
+                <label>Discount</label>
+                <input type="number" step="0.01" id="input-discount" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group" data-field="total">
+                <label>Total Amount <span class="conf-pill" id="conf-total"></span></label>
+                <input type="number" step="0.01" id="input-total" />
+                <small class="field-error" id="err-total"></small>
+              </div>
+              <div class="field-group">
+                <label>Reviewer Name</label>
+                <input type="text" id="input-reviewer" value="operator_vn" />
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn-secondary" id="btn-auto-fix-total">Recalculate Total</button>
+              <button type="submit" class="btn-primary" id="btn-confirm-review">Confirm &amp; Approve to DB</button>
+            </div>
+            <div id="review-toast" class="toast hidden"></div>
+          </form>
+
+          <details class="json-drawer">
+            <summary>Inspect Raw Structured JSON &amp; Audit History</summary>
+            <pre id="raw-json-pre"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REVIEW QUEUE & SQL DATABASE -->
+    <section id="tab-queue" class="tab-panel">
+      <div class="kpi-grid" id="live-kpi-grid"></div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Persisted Documents (SQL Database)</h2>
+          <div class="toggle-group">
+            <button class="btn-sm filter-btn active" data-status="ALL">All</button>
+            <button class="btn-sm filter-btn" data-status="NEEDS_REVIEW">Needs Review</button>
+            <button class="btn-sm filter-btn" data-status="AUTO_APPROVED">Auto Approved</button>
+            <button class="btn-sm filter-btn" data-status="MANUALLY_APPROVED">Manually Approved</button>
+            <button class="btn-sm" id="btn-refresh-queue">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>File</th>
+                <th>Merchant</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Confidence</th>
+                <th>Latency</th>
+                <th>Status</th>
+                <th>Flagged</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <div class="card-header">
+          <h2>Immutable HITL Audit Logs</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time (UTC)</th>
+                <th>Doc ID</th>
+                <th>Action</th>
+                <th>Reviewer</th>
+                <th>Transition</th>
+                <th>Diff / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARKS & FAILURE TAXONOMY -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="card" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="margin:0; font-size:1rem;">Evaluation Dataset Suite</h2>
+          <span class="meta-text">Switch between Multi-Layout Stress-Test (EN/VN/JP/VAT/3D Warp) and Real Photographed CORD v2 Test Set</span>
+        </div>
+        <div class="toggle-group">
+          <button class="btn-sm bench-suite-btn active" data-suite="multi_layout">Multi-Layout Stress-Test</button>
+          <button class="btn-sm bench-suite-btn" data-suite="cord_v2">Real CORD v2 (100 Photos)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="bench-roi-grid"></div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Inference Optimization Benchmark</h2>
+            <span class="meta-text" id="bench-hw-meta"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Backend</th>
+                  <th>Precision</th>
+                  <th>Mean (ms)</th>
+                  <th>P95 (ms)</th>
+                  <th>Peak RAM/VRAM (MB)</th>
+                  <th>Entity F1 (%)</th>
+                </tr>
+              </thead>
+              <tbody id="bench-tbody"></tbody>
+            </table>
+          </div>
+          <div id="latency-bars" class="bars-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Failure Taxonomy Breakdown</h2>
+            <span class="meta-text">Root-Cause Analysis (4 Classes)</span>
+          </div>
+          <div id="taxonomy-bars" class="bars-container"></div>
+          <p class="hint-text" id="taxonomy-hint"></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;" id="ab-card">
+        <div class="card-header">
+          <h2>Learned SpatialLayoutKIE (ONNX Transformer) — Before vs After A/B Gain</h2>
+          <span class="meta-text" id="ab-meta">Trained on 5,593 documents (CORD v2 + HF Invoices + Multi-Layout)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Evaluation Suite</th>
+                <th>KIE Engine</th>
+                <th>Exact Total Acc (%)</th>
+                <th>Entity F1 (%)</th>
+                <th>Auto-Approval (%)</th>
+                <th>Error Catch (%)</th>
+                <th>KIE Latency (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="ab-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

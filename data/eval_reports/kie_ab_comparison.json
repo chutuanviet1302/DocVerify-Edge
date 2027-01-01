@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2027-01-01 04:48:51 UTC",
+  "model": "SpatialLayoutKIE (Mini 2D-Layout Transformer, 924K params, 3.78 MB FP32 / 1.08 MB INT8 ONNX)",
+  "training_corpus_docs": 5593,
+  "suites": {
+    "multi_layout": {
+      "suite_name": "multi_layout_32",
+      "num_documents": 32,
+      "before_rule_based": {
+        "num_documents": 32,
+        "cer": 0.0915,
+        "wer": 0.2803,
+        "entity_precision": 0.951,
+        "entity_recall": 0.9023,
+        "entity_f1": 92.6,
+        "auto_approval_rate": 59.38,
+        "needs_review_rate": 40.62,
+        "error_catch_rate": 68.75,
+        "false_alarm_rate": 12.5,
+        "total_exact_accuracy": 93.75,
+        "avg_kie_latency_ms": 0.92
+      },
+      "after_spatial_kie_onnx": {
+        "num_documents": 32,
+        "cer": 0.0951,
+        "wer": 0.2776,
+        "entity_precision": 0.9415,
+        "entity_recall": 0.8977,
+        "entity_f1": 91.9,
+        "auto_approval_rate": 56.25,
+        "needs_review_rate": 43.75,
+        "error_catch_rate": 70.59,
+        "false_alarm_rate": 13.33,
+        "total_exact_accuracy": 96.88,
+        "avg_kie_latency_ms": 9.22
+      },
+      "delta": {
+        "entity_f1_gain_pts": -0.7,
+        "total_accuracy_gain_pts": 3.13,
+        "auto_approval_gain_pts": -3.13
+      }
+    },
+    "cord_v2_test": {
+      "suite_name": "cord_v2_test_100",
+      "num_documents": 100,
+      "before_rule_based": {
+        "num_documents": 100,
+        "cer": 0.3904,
+        "wer": 0.5808,
+        "entity_precision": 0.5571,
+        "entity_recall": 0.5285,
+        "entity_f1": 54.24,
+        "auto_approval_rate": 11.0,
+        "needs_review_rate": 89.0,
+        "error_catch_rate": 88.89,
+        "false_alarm_rate": 90.0,
+        "total_exact_accuracy": 75.76,
+        "avg_kie_latency_ms": 0.69
+      },
+      "after_spatial_kie_onnx": {
+        "num_documents": 100,
+        "cer": 0.359,
+        "wer": 0.5418,
+        "entity_precision": 0.5845,
+        "entity_recall": 0.5718,
+        "entity_f1": 57.81,
+        "auto_approval_rate": 14.0,
+        "needs_review_rate": 86.0,
+        "error_catch_rate": 86.59,
+        "false_alarm_rate": 83.33,
+        "total_exact_accuracy": 84.85,
+        "avg_kie_latency_ms": 8.43
+      },
+      "delta": {
+        "entity_f1_gain_pts": 3.57,
+        "total_accuracy_gain_pts": 9.09,
+        "auto_approval_gain_pts": 3.0
+      }
+    }
+  }
+}

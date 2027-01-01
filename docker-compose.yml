@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: docverify-postgres
+    environment:
+      POSTGRES_USER: docverify
+      POSTGRES_PASSWORD: docverify_password
+      POSTGRES_DB: docverify
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docverify -d docverify"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docverify-api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://docverify:docverify_password@postgres:5432/docverify
+      DOCVERIFY_BACKEND: onnx_fp32
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  hitl-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docverify-hitl-ui
+    environment:
+      DOCVERIFY_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    command:
+      [
+        "streamlit",
+        "run",
+        "ui/hitl_app.py",
+        "--server.port=8501",
+        "--server.address=0.0.0.0",
+        "--server.headless=true",
+      ]
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docverify-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    command:
+      [
+        "mlflow",
+        "server",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "5000",
+        "--backend-store-uri",
+        "sqlite:///mlruns/mlflow.db",
+        "--default-artifact-root",
+        "/app/mlruns",
+      ]
+
+volumes:
+  postgres_data:
