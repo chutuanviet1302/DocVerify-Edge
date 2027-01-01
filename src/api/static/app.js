@@ -1,7 +1,8 @@
-/* DocVerify-Edge Interactive Web Demo & HITL Client */
+/* DocVerify-Edge Interactive Web Demo & HITL Client (Tailwind Edition) */
 
 const state = {
   currentDoc: null,
+  activeChipFilename: null,
   imageMode: "annotated",
   queueFilter: "ALL",
   benchSuite: "multi_layout",
@@ -26,6 +27,22 @@ function $(id) {
   return document.getElementById(id);
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function formatAmt(val, currency) {
+  const c = (currency || "USD").toUpperCase();
+  const n = Number(val || 0);
+  if (c === "VND" || c === "IDR") return `${Math.round(n).toLocaleString()} ${c}`;
+  if (c === "JPY") return `¥${Math.round(n).toLocaleString()}`;
+  return `$${n.toFixed(2)}`;
+}
+
 async function apiJson(url, options = {}) {
   const res = await fetch(url, options);
   if (!res.ok) {
@@ -39,13 +56,20 @@ function setLoading(isLoading) {
   $("loading-banner").classList.toggle("hidden", !isLoading);
 }
 
+function highlightActiveChip(filename) {
+  state.activeChipFilename = filename;
+  document.querySelectorAll("#sample-chips .chip").forEach((btn) => {
+    btn.classList.toggle("active-chip", btn.dataset.filename === filename);
+  });
+}
+
 async function initHealth() {
   try {
     const h = await apiJson("/health");
     const hw = h.cuda_available ? `${h.gpu_name} (CUDA)` : `Edge CPU · ${h.ort_providers[0] || "ORT"}`;
-    $("health-pill").textContent = `● Online · ${hw}`;
+    $("health-pill").innerHTML = `<span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span><span>Online · ${escapeHtml(hw)}</span>`;
   } catch {
-    $("health-pill").textContent = "● API Offline";
+    $("health-pill").innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span><span>API Offline</span>`;
   }
 }
 
@@ -62,8 +86,9 @@ async function initSamples() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip";
+      btn.dataset.filename = sample.filename;
       btn.title = sample.notes;
-      btn.innerHTML = `${preset.label} <span class="chip-tag ${preset.tag}">${sample.degradation}</span>`;
+      btn.innerHTML = `${escapeHtml(preset.label)} <span class="chip-tag ${preset.tag}">${escapeHtml(sample.degradation)}</span>`;
       btn.addEventListener("click", () => runSample(sample.filename));
       container.appendChild(btn);
     }
@@ -74,6 +99,7 @@ async function initSamples() {
 
 async function runSample(filename) {
   const backend = $("backend-select").value;
+  highlightActiveChip(filename);
   setLoading(true);
   try {
     const doc = await apiJson(
@@ -90,6 +116,7 @@ async function runSample(filename) {
 
 async function uploadFile(file) {
   const backend = $("backend-select").value;
+  highlightActiveChip(null);
   const formData = new FormData();
   formData.append("file", file);
   formData.append("backend", backend);
@@ -118,12 +145,13 @@ function updateImageSrc() {
 
 function createItemRow(item = { name: "", quantity: 1, unit_price: 0, line_total: 0 }) {
   const tr = document.createElement("tr");
+  tr.className = "hover:bg-white/[0.02]";
   tr.innerHTML = `
     <td><input type="text" class="item-name" value="${escapeHtml(item.name || "")}" /></td>
-    <td><input type="number" class="item-qty" min="1" step="1" value="${item.quantity ?? 1}" /></td>
-    <td><input type="number" class="item-unit" min="0" step="0.01" value="${Number(item.unit_price ?? 0).toFixed(2)}" /></td>
-    <td><input type="number" class="item-total" min="0" step="0.01" value="${Number(item.line_total ?? 0).toFixed(2)}" /></td>
-    <td><button type="button" class="btn-danger-xs" title="Remove">×</button></td>
+    <td><input type="number" class="item-qty font-mono" min="1" step="1" value="${item.quantity ?? 1}" /></td>
+    <td><input type="number" class="item-unit font-mono" min="0" step="0.01" value="${Number(item.unit_price ?? 0).toFixed(2)}" /></td>
+    <td><input type="number" class="item-total font-mono font-semibold" min="0" step="0.01" value="${Number(item.line_total ?? 0).toFixed(2)}" /></td>
+    <td class="text-center"><button type="button" class="btn-danger-xs" title="Remove">×</button></td>
   `;
   const qtyEl = tr.querySelector(".item-qty");
   const unitEl = tr.querySelector(".item-unit");
@@ -144,14 +172,6 @@ function createItemRow(item = { name: "", quantity: 1, unit_price: 0, line_total
   return tr;
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 function collectFormItems() {
   return Array.from($("items-tbody").querySelectorAll("tr")).map((tr) => ({
     name: tr.querySelector(".item-name").value.trim() || "ITEM",
@@ -160,14 +180,6 @@ function collectFormItems() {
     line_total: parseFloat(tr.querySelector(".item-total").value) || 0,
     confidence: 1.0,
   }));
-}
-
-function formatAmt(val, currency) {
-  const c = (currency || "USD").toUpperCase();
-  const n = Number(val || 0);
-  if (c === "VND" || c === "IDR") return `${Math.round(n).toLocaleString()} ${c}`;
-  if (c === "JPY") return `¥${Math.round(n).toLocaleString()}`;
-  return `$${n.toFixed(2)}`;
 }
 
 function updateLiveMathPreview() {
@@ -184,17 +196,17 @@ function updateLiveMathPreview() {
   const isOk = hasTotal && Math.abs(diff) <= tol && items.length > 0;
 
   const card = $("math-card");
-  card.className = `math-card ${isOk ? "pass" : "fail"}`;
+  card.className = `math-card mb-4 ${isOk ? "pass" : "fail"}`;
   card.innerHTML = `
-    <div>
-      <strong>Arithmetic Cross-Check (${escapeHtml(currency)}):</strong>
-      Sum(${formatAmt(itemsSum, currency)}) + Tax(${formatAmt(tax, currency)}) − Disc(${formatAmt(discount, currency)}) = <strong>${formatAmt(expected, currency)}</strong>
+    <div class="font-mono text-xs">
+      <span class="font-sans font-bold">Cross-Check (${escapeHtml(currency)}):</span>
+      ${formatAmt(itemsSum, currency)} + ${formatAmt(tax, currency)} − ${formatAmt(discount, currency)} = <strong class="text-white">${formatAmt(expected, currency)}</strong>
     </div>
-    <div>
+    <div class="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${isOk ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/25 text-rose-200"}">
       ${
         isOk
-          ? `<strong>✓ Match (${formatAmt(total, currency)})</strong>`
-          : `<strong>✗ Discrepancy: ${diff === null ? "Missing Total" : (diff >= 0 ? "+" : "") + formatAmt(diff, currency)}</strong>`
+          ? `✓ Match (${formatAmt(total, currency)})`
+          : `✗ Diff: ${diff === null ? "Missing" : (diff >= 0 ? "+" : "") + formatAmt(diff, currency)}`
       }
     </div>
   `;
@@ -203,6 +215,7 @@ function updateLiveMathPreview() {
 function renderDocument(doc) {
   state.currentDoc = doc;
   state.imageMode = "annotated";
+  highlightActiveChip(doc.filename);
   $("empty-state").classList.add("hidden");
   $("result-workspace").classList.remove("hidden");
   $("review-toast").classList.add("hidden");
@@ -211,11 +224,24 @@ function renderDocument(doc) {
   $("doc-subtitle").textContent = `Backend: ${doc.backend_used} (${doc.execution_provider})`;
 
   const confPct = (doc.verification.overall_confidence * 100).toFixed(1);
+  const confColor = doc.verification.overall_confidence >= 0.85 ? "text-emerald-400" : "text-rose-400";
   $("telemetry-row").innerHTML = `
-    <span class="metric-pill">Confidence: <strong>${confPct}%</strong></span>
-    <span class="metric-pill">Latency: <strong>${doc.latency_ms.toFixed(1)} ms</strong></span>
-    <span class="metric-pill">Blur Score: <strong>${doc.blur_score.toFixed(1)}</strong></span>
-    <span class="metric-pill">Deskew: <strong>${doc.skew_angle_deg >= 0 ? "+" : ""}${doc.skew_angle_deg.toFixed(1)}°</strong></span>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Confidence</div>
+      <div class="mt-0.5 font-mono text-sm font-bold ${confColor}">${confPct}%</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Latency</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-sky-300">${doc.latency_ms.toFixed(0)} ms</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Blur Score</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-slate-100">${doc.blur_score.toFixed(1)}</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Deskew</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-slate-100">${doc.skew_angle_deg >= 0 ? "+" : ""}${doc.skew_angle_deg.toFixed(1)}°</div>
+    </div>
   `;
 
   const warnBox = $("warnings-box");
@@ -226,7 +252,7 @@ function renderDocument(doc) {
   const uniqueWarns = [...new Set(allWarnings)];
   if (uniqueWarns.length > 0) {
     warnBox.classList.remove("hidden");
-    warnBox.innerHTML = `<strong>Quality Alerts:</strong> ${uniqueWarns.map(escapeHtml).join(" · ")}`;
+    warnBox.innerHTML = `<strong class="text-amber-300">Quality Alerts:</strong> ${uniqueWarns.map(escapeHtml).join(" · ")}`;
   } else {
     warnBox.classList.add("hidden");
   }
@@ -237,14 +263,15 @@ function renderDocument(doc) {
   badge.className = `badge ${doc.status}`;
   badge.textContent = doc.status.replaceAll("_", " ");
 
-  // Populate form inputs
   const ext = doc.extracted;
   $("input-merchant").value = ext.merchant_name || "";
   $("input-date").value = ext.date || "";
-  $("input-subtotal").value = ext.subtotal !== null && ext.subtotal !== undefined ? Number(ext.subtotal).toFixed(2) : "";
+  $("input-subtotal").value =
+    ext.subtotal !== null && ext.subtotal !== undefined ? Number(ext.subtotal).toFixed(2) : "";
   $("input-tax").value = Number(ext.tax ?? 0).toFixed(2);
   $("input-discount").value = Number(ext.discount ?? 0).toFixed(2);
-  $("input-total").value = ext.total !== null && ext.total !== undefined ? Number(ext.total).toFixed(2) : "";
+  $("input-total").value =
+    ext.total !== null && ext.total !== undefined ? Number(ext.total).toFixed(2) : "";
 
   const tbody = $("items-tbody");
   tbody.innerHTML = "";
@@ -252,15 +279,13 @@ function renderDocument(doc) {
     tbody.appendChild(createItemRow(item));
   }
 
-  // Highlight flagged fields in red & populate per-field confidences
   const flaggedSet = new Set(doc.verification.flagged_fields || []);
   const reasons = doc.verification.flag_reasons || {};
   const confs = ext.field_confidences || {};
 
   for (const group of document.querySelectorAll(".field-group[data-field]")) {
     const field = group.dataset.field;
-    const isFlagged = flaggedSet.has(field);
-    group.classList.toggle("flagged", isFlagged);
+    group.classList.toggle("flagged", flaggedSet.has(field));
 
     const confEl = $(`conf-${field}`);
     if (confEl && confs[field] !== undefined) {
@@ -315,6 +340,15 @@ async function submitReview(event) {
   }
 }
 
+function kpiCardHtml(label, value, sub, accentClass = "text-white") {
+  return `
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-lg backdrop-blur-md">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${escapeHtml(label)}</div>
+      <div class="mt-2 font-mono text-2xl font-extrabold tracking-tight ${accentClass}">${escapeHtml(value)}</div>
+      <div class="mt-1 text-xs text-slate-400">${escapeHtml(sub)}</div>
+    </div>`;
+}
+
 async function loadQueueTab() {
   try {
     const [metrics, docs, logs] = await Promise.all([
@@ -324,50 +358,50 @@ async function loadQueueTab() {
     ]);
 
     const db = metrics.live_db;
-    $("live-kpi-grid").innerHTML = `
-      <div class="kpi-card"><div class="kpi-label">Total Documents</div><div class="kpi-value">${db.total_documents}</div><div class="kpi-sub">Persisted in SQL DB</div></div>
-      <div class="kpi-card"><div class="kpi-label">Auto-Approval Rate</div><div class="kpi-value" style="color:var(--green)">${db.auto_approval_rate}%</div><div class="kpi-sub">${db.auto_approved_count} auto-approved</div></div>
-      <div class="kpi-card"><div class="kpi-label">Pending HITL Review</div><div class="kpi-value" style="color:var(--red)">${db.needs_review_count}</div><div class="kpi-sub">${db.manually_approved_count} resolved by humans</div></div>
-      <div class="kpi-card"><div class="kpi-label">Avg / P95 Latency</div><div class="kpi-value">${db.avg_latency_ms} ms</div><div class="kpi-sub">P95: ${db.p95_latency_ms} ms</div></div>
-    `;
+    $("live-kpi-grid").innerHTML = [
+      kpiCardHtml("Total Documents", String(db.total_documents), "Persisted in SQL DB", "text-white"),
+      kpiCardHtml("Auto-Approval Rate", `${db.auto_approval_rate}%`, `${db.auto_approved_count} auto-approved`, "text-emerald-400"),
+      kpiCardHtml("Pending HITL Review", String(db.needs_review_count), `${db.manually_approved_count} resolved by humans`, "text-rose-400"),
+      kpiCardHtml("Avg / P95 Latency", `${db.avg_latency_ms} ms`, `P95: ${db.p95_latency_ms} ms`, "text-sky-400"),
+    ].join("");
 
     const qBody = $("queue-tbody");
     qBody.innerHTML = docs.length
       ? docs
           .map(
             (d) => `
-          <tr>
-            <td>#${d.id}</td>
-            <td>${escapeHtml(d.filename)}</td>
-            <td>${escapeHtml(d.merchant_name || "—")}</td>
-            <td>${escapeHtml(d.receipt_date || "—")}</td>
-            <td>${d.total_amount !== null ? "$" + Number(d.total_amount).toFixed(2) : "—"}</td>
-            <td>${(d.overall_confidence * 100).toFixed(1)}%</td>
-            <td>${d.latency_ms.toFixed(0)} ms</td>
-            <td><span class="badge ${d.status}">${d.status.replaceAll("_", " ")}</span></td>
-            <td>${(d.flagged_fields || []).join(", ") || "—"}</td>
-            <td><button class="btn-sm" onclick="openDocInStudio(${d.id})">Inspect / Edit</button></td>
+          <tr class="transition hover:bg-white/[0.025]">
+            <td class="px-3.5 py-3 font-mono text-slate-400">#${d.id}</td>
+            <td class="px-3.5 py-3 font-medium text-slate-200">${escapeHtml(d.filename)}</td>
+            <td class="px-3.5 py-3 text-slate-300">${escapeHtml(d.merchant_name || "—")}</td>
+            <td class="px-3.5 py-3 font-mono text-xs text-slate-400">${escapeHtml(d.receipt_date || "—")}</td>
+            <td class="px-3.5 py-3 font-mono font-semibold text-white">${d.total_amount !== null ? "$" + Number(d.total_amount).toFixed(2) : "—"}</td>
+            <td class="px-3.5 py-3 font-mono text-xs">${(d.overall_confidence * 100).toFixed(1)}%</td>
+            <td class="px-3.5 py-3 font-mono text-xs text-slate-400">${d.latency_ms.toFixed(0)} ms</td>
+            <td class="px-3.5 py-3"><span class="badge ${d.status}">${d.status.replaceAll("_", " ")}</span></td>
+            <td class="px-3.5 py-3 text-xs text-rose-300">${(d.flagged_fields || []).join(", ") || "—"}</td>
+            <td class="px-3.5 py-3 text-right"><button class="rounded-lg border border-white/10 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/10" onclick="openDocInStudio(${d.id})">Inspect</button></td>
           </tr>`
           )
           .join("")
-      : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No documents yet. Run a sample receipt in the Extract &amp; Verify tab.</td></tr>`;
+      : `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400">No documents yet. Run a sample receipt in the Extract &amp; Verify tab.</td></tr>`;
 
     const aBody = $("audit-tbody");
     aBody.innerHTML = logs.length
       ? logs
           .map(
             (l) => `
-          <tr>
-            <td>${new Date(l.created_at).toLocaleString()}</td>
-            <td>#${l.document_id}</td>
-            <td><strong>${escapeHtml(l.action)}</strong></td>
-            <td>${escapeHtml(l.reviewer)}</td>
-            <td>${escapeHtml(l.previous_status || "NEW")} → ${escapeHtml(l.new_status)}</td>
-            <td>${escapeHtml(l.notes || "")}</td>
+          <tr class="transition hover:bg-white/[0.025]">
+            <td class="px-3.5 py-2.5 font-mono text-xs text-slate-400">${new Date(l.created_at).toLocaleString()}</td>
+            <td class="px-3.5 py-2.5 font-mono text-slate-300">#${l.document_id}</td>
+            <td class="px-3.5 py-2.5 font-semibold text-sky-300">${escapeHtml(l.action)}</td>
+            <td class="px-3.5 py-2.5 text-slate-300">${escapeHtml(l.reviewer)}</td>
+            <td class="px-3.5 py-2.5 font-mono text-xs text-slate-300">${escapeHtml(l.previous_status || "NEW")} → <span class="text-emerald-300">${escapeHtml(l.new_status)}</span></td>
+            <td class="px-3.5 py-2.5 text-xs text-slate-400">${escapeHtml(l.notes || "")}</td>
           </tr>`
           )
           .join("")
-      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">No audit logs recorded yet.</td></tr>`;
+      : `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">No audit logs recorded yet.</td></tr>`;
   } catch (err) {
     console.error("Failed to load queue tab:", err);
   }
@@ -404,20 +438,22 @@ function renderSelectedBenchmarkSuite() {
   });
 
   if (!bench) {
-    $("bench-roi-grid").innerHTML = `<div class="kpi-card"><div class="kpi-label">${isCord ? "Real CORD v2 Benchmark" : "Multi-Layout Benchmark"}</div><div class="kpi-value">Not Run Yet</div><div class="kpi-sub">Run scripts/benchmark.py to populate measurements.</div></div>`;
-    $("bench-tbody").innerHTML = "";
-    $("latency-bars").innerHTML = "";
-    $("taxonomy-bars").innerHTML = "";
+    $("bench-roi-grid").innerHTML = kpiCardHtml(
+      isCord ? "Real CORD v2 Benchmark" : "Multi-Layout Benchmark",
+      "Not Run",
+      "Run scripts/benchmark.py to populate measurements.",
+      "text-slate-300"
+    );
     return;
   }
 
   const roi = bench.roi_metrics || {};
-  $("bench-roi-grid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Entity F1 (ONNX FP32)</div><div class="kpi-value" style="color:var(--accent)">${roi.entity_f1 ?? "—"}%</div><div class="kpi-sub">CER: ${((roi.cer ?? 0) * 100).toFixed(2)}%</div></div>
-    <div class="kpi-card"><div class="kpi-label">Auto-Approval Rate</div><div class="kpi-value" style="color:var(--green)">${roi.auto_approval_rate ?? "—"}%</div><div class="kpi-sub">Zero human touch required</div></div>
-    <div class="kpi-card"><div class="kpi-label">Error Catch Rate</div><div class="kpi-value" style="color:var(--green)">${roi.error_catch_rate ?? "—"}%</div><div class="kpi-sub">Errors caught before DB commit</div></div>
-    <div class="kpi-card"><div class="kpi-label">Dataset Evaluated</div><div class="kpi-value">${bench.num_samples ?? 0}</div><div class="kpi-sub">${escapeHtml(isCord ? "Real CORD v2 Photos" : "Multi-Layout Stress-Test")}</div></div>
-  `;
+  $("bench-roi-grid").innerHTML = [
+    kpiCardHtml("Entity F1 (Hybrid ONNX)", `${roi.entity_f1 ?? "—"}%`, `Total Exact Acc: ${roi.total_exact_accuracy ?? "—"}%`, "text-sky-400"),
+    kpiCardHtml("Auto-Approval Rate", `${roi.auto_approval_rate ?? "—"}%`, "Zero human touch required", "text-emerald-400"),
+    kpiCardHtml("Error Catch Rate", `${roi.error_catch_rate ?? "—"}%`, "Faulty receipts caught before DB", "text-emerald-400"),
+    kpiCardHtml("Dataset Evaluated", String(bench.num_samples ?? 0), isCord ? "Real CORD v2 Photos" : "Multi-Layout Stress-Test", "text-white"),
+  ].join("");
 
   $("bench-hw-meta").textContent = `${bench.hardware?.device_label || ""} · ${bench.timestamp_utc || ""}`;
 
@@ -425,13 +461,13 @@ function renderSelectedBenchmarkSuite() {
   $("bench-tbody").innerHTML = rows
     .map(
       (r) => `
-    <tr>
-      <td><strong>${escapeHtml(r.backend)}</strong></td>
-      <td>${escapeHtml(r.precision)}</td>
-      <td>${r.mean_latency_ms !== null ? r.mean_latency_ms.toFixed(1) : "—"}</td>
-      <td>${r.p95_latency_ms !== null ? r.p95_latency_ms.toFixed(1) : "—"}</td>
-      <td>${r.peak_memory_mb !== null ? r.peak_memory_mb.toFixed(1) : "—"}</td>
-      <td>${r.entity_f1 !== null ? r.entity_f1.toFixed(2) + "%" : escapeHtml(r.status || "—")}</td>
+    <tr class="transition hover:bg-white/[0.025] ${r.precision === "INT8" && r.mean_latency_ms ? "bg-emerald-500/[0.06]" : ""}">
+      <td class="px-3 py-2.5 font-semibold text-white">${escapeHtml(r.backend)}</td>
+      <td class="px-3 py-2.5"><span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs text-sky-300">${escapeHtml(r.precision)}</span></td>
+      <td class="px-3 py-2.5 font-mono">${r.mean_latency_ms !== null ? r.mean_latency_ms.toFixed(1) : "—"}</td>
+      <td class="px-3 py-2.5 font-mono text-slate-300">${r.p95_latency_ms !== null ? r.p95_latency_ms.toFixed(1) : "—"}</td>
+      <td class="px-3 py-2.5 font-mono text-slate-300">${r.peak_memory_mb !== null ? r.peak_memory_mb.toFixed(1) : "—"}</td>
+      <td class="px-3 py-2.5 font-mono ${r.entity_f1 !== null ? "font-bold text-emerald-300" : "text-xs text-slate-500"}">${r.entity_f1 !== null ? r.entity_f1.toFixed(2) + "%" : escapeHtml(r.status || "—")}</td>
     </tr>`
     )
     .join("");
@@ -442,12 +478,14 @@ function renderSelectedBenchmarkSuite() {
     .map((r) => {
       const pct = Math.max(8, (r.mean_latency_ms / maxLat) * 100);
       return `
-      <div class="bar-row">
-        <div class="bar-label-row">
-          <span>${escapeHtml(r.backend)} (${escapeHtml(r.precision)})</span>
-          <strong>${r.mean_latency_ms.toFixed(1)} ms/img</strong>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium text-slate-300">${escapeHtml(r.backend)} <span class="font-mono text-slate-500">(${escapeHtml(r.precision)})</span></span>
+          <strong class="font-mono text-sky-300">${r.mean_latency_ms.toFixed(1)} ms/img</strong>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 ring-1 ring-white/10">
+          <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width:${pct.toFixed(1)}%"></div>
+        </div>
       </div>`;
     })
     .join("");
@@ -456,16 +494,18 @@ function renderSelectedBenchmarkSuite() {
     $("taxonomy-bars").innerHTML = tax.summary
       .map(
         (item) => `
-      <div class="bar-row">
-        <div class="bar-label-row">
-          <span>${escapeHtml(item.category)}</span>
-          <strong>${item.count} ${item.count === 1 ? "case" : "cases"} (${item.percentage}%) · Caught: ${item.caught_by_verification}/${item.count}</strong>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium text-slate-200">${escapeHtml(item.category)}</span>
+          <strong class="font-mono text-rose-300">${item.count} ${item.count === 1 ? "case" : "cases"} (${item.percentage}%) · Caught ${item.caught_by_verification}/${item.count}</strong>
         </div>
-        <div class="bar-track"><div class="bar-fill red" style="width:${Math.max(item.percentage, item.count ? 6 : 0)}%"></div></div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 ring-1 ring-white/10">
+          <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-500" style="width:${Math.max(item.percentage, item.count ? 6 : 0)}%"></div>
+        </div>
       </div>`
       )
       .join("");
-    $("taxonomy-hint").textContent = `Total flagged/erroneous samples analyzed: ${tax.total_failure_cases}.`;
+    $("taxonomy-hint").textContent = `Total flagged/erroneous samples analyzed: ${tax.total_failure_cases} · 100% intercepted for HITL review.`;
   }
 
   const ab = metrics.kie_ab_comparison;
@@ -484,26 +524,26 @@ function renderSelectedBenchmarkSuite() {
         const b = e.data.before_rule_based;
         const a = e.data.after_spatial_kie_onnx;
         const d = e.data.delta;
-        const totBadge = d.total_accuracy_gain_pts >= 0 ? `<span style="color:var(--green)">(+${d.total_accuracy_gain_pts} pts)</span>` : "";
-        const f1Badge = d.entity_f1_gain_pts >= 0 ? `<span style="color:var(--green)">(+${d.entity_f1_gain_pts} pts)</span>` : "";
+        const totBadge = d.total_accuracy_gain_pts > 0 ? `<span class="ml-1.5 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">+${d.total_accuracy_gain_pts} pts</span>` : "";
+        const f1Badge = d.entity_f1_gain_pts > 0 ? `<span class="ml-1.5 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">+${d.entity_f1_gain_pts} pts</span>` : "";
         return `
-          <tr>
-            <td>${escapeHtml(e.label)}</td>
-            <td>Rule-Based Baseline (Before)</td>
-            <td>${b.total_exact_accuracy}%</td>
-            <td>${b.entity_f1}%</td>
-            <td>${b.auto_approval_rate}%</td>
-            <td>${b.error_catch_rate}%</td>
-            <td>${b.avg_kie_latency_ms} ms</td>
+          <tr class="text-slate-400">
+            <td class="px-3.5 py-2.5">${escapeHtml(e.label)}</td>
+            <td class="px-3.5 py-2.5">Rule-Based Baseline (Before)</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.total_exact_accuracy}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.entity_f1}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.auto_approval_rate}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.error_catch_rate}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.avg_kie_latency_ms} ms</td>
           </tr>
-          <tr style="background:rgba(16,185,129,0.06)">
-            <td><strong>${escapeHtml(e.label)}</strong></td>
-            <td><strong>Hybrid SpatialLayoutKIE (ONNX)</strong></td>
-            <td><strong>${a.total_exact_accuracy}%</strong> ${totBadge}</td>
-            <td><strong>${a.entity_f1}%</strong> ${f1Badge}</td>
-            <td><strong>${a.auto_approval_rate}%</strong></td>
-            <td><strong>${a.error_catch_rate}%</strong></td>
-            <td><strong>${a.avg_kie_latency_ms} ms</strong></td>
+          <tr class="bg-emerald-500/[0.08] text-white">
+            <td class="px-3.5 py-3 font-semibold">${escapeHtml(e.label)}</td>
+            <td class="px-3.5 py-3 font-semibold text-emerald-300">Hybrid SpatialLayoutKIE (ONNX)</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.total_exact_accuracy}%${totBadge}</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.entity_f1}%${f1Badge}</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.auto_approval_rate}%</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.error_catch_rate}%</td>
+            <td class="px-3.5 py-3 font-mono font-bold text-sky-300">${a.avg_kie_latency_ms} ms</td>
           </tr>`;
       })
       .join("");

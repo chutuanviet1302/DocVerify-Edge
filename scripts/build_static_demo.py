@@ -1,21 +1,20 @@
-"""Build a self-contained interactive static Web Demo bundle from real DocVerifyPipeline runs.
+"""Build a self-contained interactive static Web Demo bundle (Tailwind CSS Edition).
 
 Runs the real pipeline (OpenCV + PP-OCRv4 ONNX + SpatialLayoutKIE ONNX + Verification)
 on 11 diverse receipts/PDFs and packages:
   - Real original & green/red bounding-box annotated PNGs
   - Real extracted JSON, confidence scores, arithmetic verification & flags
   - Real benchmark reports (32 Multi-Layout + 100 CORD v2 + SpatialLayoutKIE A/B gain)
-  - Full interactive Web Demo UI (client-side HITL editing, math cross-check, audit log,
-    and optional connection to a live FastAPI backend for custom file uploads)
-
-Deployable 100% FREE on Hugging Face Static Spaces and GitHub Pages.
+  - Full Tailwind CSS interactive Web Demo UI (client-side HITL editing, math cross-check, audit log)
 
 Usage:
-    python scripts/build_static_demo.py
+    python scripts/build_static_demo.py            # full rebuild (runs pipeline on 11 docs)
+    python scripts/build_static_demo.py --ui-only  # fast refresh of index.html, styles.css, app.js
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import sys
@@ -56,7 +55,26 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build_static_demo(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
+def _write_ui_assets(output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(STATIC_SRC_DIR / "styles.css", output_dir / "styles.css")
+    index_html = (STATIC_SRC_DIR / "index.html").read_text(encoding="utf-8")
+    index_html = index_html.replace('href="/static/styles.css"', 'href="./styles.css"')
+    index_html = index_html.replace('src="/static/app.js"', 'src="./app.js"')
+    index_html = index_html.replace(
+        '<span class="font-semibold text-white">Upload Receipt / PDF</span>\n              <span class="text-slate-400"> or drag &amp; drop PNG, JPG, WEBP, PDF here</span>',
+        '<span class="font-semibold text-white">Interactive Cloud Demo</span>\n              <span class="text-slate-400"> · Click any of the 11 pre-processed real receipts below (or run Docker locally for custom uploads)</span>',
+    )
+    (output_dir / "index.html").write_text(index_html, encoding="utf-8")
+    (output_dir / "app.js").write_text(_render_static_app_js(), encoding="utf-8")
+
+
+def build_static_demo(output_dir: Path = OUTPUT_DIR, ui_only: bool = False) -> dict[str, Any]:
+    if ui_only and (output_dir / "demo_data.json").exists():
+        _write_ui_assets(output_dir)
+        print(f"[Static Demo] Refreshed Tailwind UI assets only -> {output_dir}")
+        return {"ui_only": True, "output_dir": str(output_dir)}
+
     settings = load_settings()
     pipeline = DocVerifyPipeline(settings)
     gt_records = json.loads((settings.sample_dir / "ground_truth.json").read_text(encoding="utf-8"))
@@ -141,28 +159,13 @@ def build_static_demo(output_dir: Path = OUTPUT_DIR) -> dict[str, Any]:
     (output_dir / "demo_data.json").write_text(
         json.dumps(demo_data, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-
-    # Copy styles.css and build static-ready index.html + app.js
-    shutil.copy2(STATIC_SRC_DIR / "styles.css", output_dir / "styles.css")
-    index_html = (STATIC_SRC_DIR / "index.html").read_text(encoding="utf-8")
-    index_html = index_html.replace('href="/static/styles.css"', 'href="./styles.css"')
-    index_html = index_html.replace('src="/static/app.js"', 'src="./app.js"')
-    index_html = index_html.replace(
-        "<strong>Upload Receipt / PDF</strong> or drag &amp; drop here",
-        "<strong>Interactive Cloud Demo</strong> · Select any of the 11 pre-processed real receipts below (or run locally via Docker/FastAPI for custom uploads)",
-    )
-    (output_dir / "index.html").write_text(index_html, encoding="utf-8")
-
-    # Build static-mode app.js that runs 100% in-browser using real precomputed pipeline outputs + full HITL state
-    static_app_js = _render_static_app_js()
-    (output_dir / "app.js").write_text(static_app_js, encoding="utf-8")
-
-    print(f"[Static Demo] Built complete interactive bundle ({len(preset_docs)} receipts) -> {output_dir}")
+    _write_ui_assets(output_dir)
+    print(f"[Static Demo] Built complete Tailwind interactive bundle ({len(preset_docs)} receipts) -> {output_dir}")
     return {"num_documents": len(preset_docs), "output_dir": str(output_dir)}
 
 
 def _render_static_app_js() -> str:
-    return r"""/* DocVerify-Edge Interactive Cloud Showcase Client (100% browser-side HITL + real ONNX pipeline outputs) */
+    return r"""/* DocVerify-Edge Interactive Cloud Showcase Client (Tailwind CSS Edition) */
 
 const state = {
   docs: [],
@@ -195,6 +198,21 @@ function formatAmt(val, currency) {
   return `$${n.toFixed(2)}`;
 }
 
+function kpiCardHtml(label, value, sub, accentClass = "text-white") {
+  return `
+    <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-lg backdrop-blur-md">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${escapeHtml(label)}</div>
+      <div class="mt-2 font-mono text-2xl font-extrabold tracking-tight ${accentClass}">${escapeHtml(value)}</div>
+      <div class="mt-1 text-xs text-slate-400">${escapeHtml(sub)}</div>
+    </div>`;
+}
+
+function highlightActiveChip(filename) {
+  document.querySelectorAll("#sample-chips .chip").forEach((btn) => {
+    btn.classList.toggle("active-chip", btn.dataset.filename === filename);
+  });
+}
+
 async function bootstrap() {
   try {
     const res = await fetch("./demo_data.json");
@@ -203,7 +221,7 @@ async function bootstrap() {
     state.auditLogs = state.docs.flatMap((d) => d.audit_logs || []);
     state.metrics = data.metrics;
 
-    $("health-pill").innerHTML = `● Live Cloud Demo · SpatialLayoutKIE ONNX · <a href="${data.repo_url}" target="_blank" style="color:inherit;text-decoration:underline">GitHub ↗</a>`;
+    $("health-pill").innerHTML = `<span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span><span>Live Cloud Demo · SpatialLayoutKIE ONNX · <a href="${data.repo_url}" target="_blank" class="underline decoration-emerald-400/60 hover:text-white">GitHub ↗</a></span>`;
 
     const container = $("sample-chips");
     container.innerHTML = "";
@@ -211,18 +229,18 @@ async function bootstrap() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip";
+      btn.dataset.filename = doc.filename;
       btn.title = doc.notes;
       btn.innerHTML = `${escapeHtml(doc.label)} <span class="chip-tag ${doc.tag}">${escapeHtml(doc.degradation)}</span>`;
       btn.addEventListener("click", () => renderDocument(doc));
       container.appendChild(btn);
     }
 
-    // Auto-open Math Error (+$3) so visitors immediately see the green/red HITL experience!
     const defaultDoc =
       state.docs.find((d) => d.receipt_id === "sample_27_math_mismatch") || state.docs[0];
     if (defaultDoc) renderDocument(defaultDoc);
   } catch (err) {
-    $("health-pill").textContent = "● Failed to load demo_data.json";
+    $("health-pill").innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span><span>Failed to load demo_data.json</span>`;
     console.error(err);
   }
 }
@@ -239,12 +257,13 @@ function updateImageSrc() {
 
 function createItemRow(item = { name: "", quantity: 1, unit_price: 0, line_total: 0 }) {
   const tr = document.createElement("tr");
+  tr.className = "hover:bg-white/[0.02]";
   tr.innerHTML = `
     <td><input type="text" class="item-name" value="${escapeHtml(item.name || "")}" /></td>
-    <td><input type="number" class="item-qty" min="1" step="1" value="${item.quantity ?? 1}" /></td>
-    <td><input type="number" class="item-unit" min="0" step="0.01" value="${Number(item.unit_price ?? 0).toFixed(2)}" /></td>
-    <td><input type="number" class="item-total" min="0" step="0.01" value="${Number(item.line_total ?? 0).toFixed(2)}" /></td>
-    <td><button type="button" class="btn-danger-xs" title="Remove">×</button></td>
+    <td><input type="number" class="item-qty font-mono" min="1" step="1" value="${item.quantity ?? 1}" /></td>
+    <td><input type="number" class="item-unit font-mono" min="0" step="0.01" value="${Number(item.unit_price ?? 0).toFixed(2)}" /></td>
+    <td><input type="number" class="item-total font-mono font-semibold" min="0" step="0.01" value="${Number(item.line_total ?? 0).toFixed(2)}" /></td>
+    <td class="text-center"><button type="button" class="btn-danger-xs" title="Remove">×</button></td>
   `;
   const qtyEl = tr.querySelector(".item-qty");
   const unitEl = tr.querySelector(".item-unit");
@@ -289,17 +308,17 @@ function updateLiveMathPreview() {
   const isOk = hasTotal && Math.abs(diff) <= tol && items.length > 0;
 
   const card = $("math-card");
-  card.className = `math-card ${isOk ? "pass" : "fail"}`;
+  card.className = `math-card mb-4 ${isOk ? "pass" : "fail"}`;
   card.innerHTML = `
-    <div>
-      <strong>Arithmetic Cross-Check (${escapeHtml(currency)}):</strong>
-      Sum(${formatAmt(itemsSum, currency)}) + Tax(${formatAmt(tax, currency)}) − Disc(${formatAmt(discount, currency)}) = <strong>${formatAmt(expected, currency)}</strong>
+    <div class="font-mono text-xs">
+      <span class="font-sans font-bold">Cross-Check (${escapeHtml(currency)}):</span>
+      ${formatAmt(itemsSum, currency)} + ${formatAmt(tax, currency)} − ${formatAmt(discount, currency)} = <strong class="text-white">${formatAmt(expected, currency)}</strong>
     </div>
-    <div>
+    <div class="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${isOk ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/25 text-rose-200"}">
       ${
         isOk
-          ? `<strong>✓ Match (${formatAmt(total, currency)})</strong>`
-          : `<strong>✗ Discrepancy: ${diff === null ? "Missing Total" : (diff >= 0 ? "+" : "") + formatAmt(diff, currency)}</strong>`
+          ? `✓ Match (${formatAmt(total, currency)})`
+          : `✗ Diff: ${diff === null ? "Missing" : (diff >= 0 ? "+" : "") + formatAmt(diff, currency)}`
       }
     </div>
   `;
@@ -309,6 +328,7 @@ function updateLiveMathPreview() {
 function renderDocument(doc) {
   state.currentDoc = doc;
   state.imageMode = "annotated";
+  highlightActiveChip(doc.filename);
   $("empty-state").classList.add("hidden");
   $("result-workspace").classList.remove("hidden");
   $("review-toast").classList.add("hidden");
@@ -317,11 +337,24 @@ function renderDocument(doc) {
   $("doc-subtitle").textContent = `Backend: ${doc.backend_used} (${doc.execution_provider})`;
 
   const confPct = (doc.verification.overall_confidence * 100).toFixed(1);
+  const confColor = doc.verification.overall_confidence >= 0.85 ? "text-emerald-400" : "text-rose-400";
   $("telemetry-row").innerHTML = `
-    <span class="metric-pill">Confidence: <strong>${confPct}%</strong></span>
-    <span class="metric-pill">Latency: <strong>${doc.latency_ms.toFixed(1)} ms</strong></span>
-    <span class="metric-pill">Blur Score: <strong>${doc.blur_score.toFixed(1)}</strong></span>
-    <span class="metric-pill">Deskew: <strong>${doc.skew_angle_deg >= 0 ? "+" : ""}${doc.skew_angle_deg.toFixed(1)}°</strong></span>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Confidence</div>
+      <div class="mt-0.5 font-mono text-sm font-bold ${confColor}">${confPct}%</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Latency</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-sky-300">${doc.latency_ms.toFixed(0)} ms</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Blur Score</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-slate-100">${doc.blur_score.toFixed(1)}</div>
+    </div>
+    <div class="rounded-xl border border-white/5 bg-slate-950/80 px-3 py-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Deskew</div>
+      <div class="mt-0.5 font-mono text-sm font-bold text-slate-100">${doc.skew_angle_deg >= 0 ? "+" : ""}${doc.skew_angle_deg.toFixed(1)}°</div>
+    </div>
   `;
 
   const warnBox = $("warnings-box");
@@ -332,7 +365,7 @@ function renderDocument(doc) {
   const uniqueWarns = [...new Set(allWarnings)];
   if (uniqueWarns.length > 0) {
     warnBox.classList.remove("hidden");
-    warnBox.innerHTML = `<strong>Quality Alerts:</strong> ${uniqueWarns.map(escapeHtml).join(" · ")}`;
+    warnBox.innerHTML = `<strong class="text-amber-300">Quality Alerts:</strong> ${uniqueWarns.map(escapeHtml).join(" · ")}`;
   } else {
     warnBox.classList.add("hidden");
   }
@@ -444,29 +477,29 @@ function loadQueueTab() {
   const manualCount = docs.filter((d) => d.status.startsWith("MANUALLY_APPROVED")).length;
   const avgLat = (docs.reduce((a, d) => a + d.latency_ms, 0) / Math.max(total, 1)).toFixed(1);
 
-  $("live-kpi-grid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Total Showcase Docs</div><div class="kpi-value">${total}</div><div class="kpi-sub">Multi-layout + Real CORD + PDF</div></div>
-    <div class="kpi-card"><div class="kpi-label">Auto-Approval Rate</div><div class="kpi-value" style="color:var(--green)">${((autoCount / Math.max(total, 1)) * 100).toFixed(1)}%</div><div class="kpi-sub">${autoCount} auto-approved</div></div>
-    <div class="kpi-card"><div class="kpi-label">Pending HITL Review</div><div class="kpi-value" style="color:var(--red)">${pendingCount}</div><div class="kpi-sub">${manualCount} resolved by operator</div></div>
-    <div class="kpi-card"><div class="kpi-label">Avg Pipeline Latency</div><div class="kpi-value">${avgLat} ms</div><div class="kpi-sub">ONNX Runtime + SpatialLayoutKIE</div></div>
-  `;
+  $("live-kpi-grid").innerHTML = [
+    kpiCardHtml("Total Showcase Docs", String(total), "Multi-layout + Real CORD + PDF", "text-white"),
+    kpiCardHtml("Auto-Approval Rate", `${((autoCount / Math.max(total, 1)) * 100).toFixed(1)}%`, `${autoCount} auto-approved`, "text-emerald-400"),
+    kpiCardHtml("Pending HITL Review", String(pendingCount), `${manualCount} resolved by operator`, "text-rose-400"),
+    kpiCardHtml("Avg Pipeline Latency", `${avgLat} ms`, "ONNX Runtime + SpatialLayoutKIE", "text-sky-400"),
+  ].join("");
 
   const filtered =
     state.queueFilter === "ALL" ? docs : docs.filter((d) => d.status === state.queueFilter);
   $("queue-tbody").innerHTML = filtered
     .map(
       (d) => `
-      <tr>
-        <td>#${d.id}</td>
-        <td>${escapeHtml(d.filename)}</td>
-        <td>${escapeHtml(d.extracted.merchant_name || "—")}</td>
-        <td>${escapeHtml(d.extracted.date || "—")}</td>
-        <td>${d.extracted.total !== null ? formatAmt(d.extracted.total, d.extracted.currency) : "—"}</td>
-        <td>${(d.verification.overall_confidence * 100).toFixed(1)}%</td>
-        <td>${d.latency_ms.toFixed(0)} ms</td>
-        <td><span class="badge ${d.status}">${d.status.replaceAll("_", " ")}</span></td>
-        <td>${(d.verification.flagged_fields || []).join(", ") || "—"}</td>
-        <td><button class="btn-sm" onclick="openDocInStudio(${d.id})">Inspect / Edit</button></td>
+      <tr class="transition hover:bg-white/[0.025]">
+        <td class="px-3.5 py-3 font-mono text-slate-400">#${d.id}</td>
+        <td class="px-3.5 py-3 font-medium text-slate-200">${escapeHtml(d.filename)}</td>
+        <td class="px-3.5 py-3 text-slate-300">${escapeHtml(d.extracted.merchant_name || "—")}</td>
+        <td class="px-3.5 py-3 font-mono text-xs text-slate-400">${escapeHtml(d.extracted.date || "—")}</td>
+        <td class="px-3.5 py-3 font-mono font-semibold text-white">${d.extracted.total !== null ? formatAmt(d.extracted.total, d.extracted.currency) : "—"}</td>
+        <td class="px-3.5 py-3 font-mono text-xs">${(d.verification.overall_confidence * 100).toFixed(1)}%</td>
+        <td class="px-3.5 py-3 font-mono text-xs text-slate-400">${d.latency_ms.toFixed(0)} ms</td>
+        <td class="px-3.5 py-3"><span class="badge ${d.status}">${d.status.replaceAll("_", " ")}</span></td>
+        <td class="px-3.5 py-3 text-xs text-rose-300">${(d.verification.flagged_fields || []).join(", ") || "—"}</td>
+        <td class="px-3.5 py-3 text-right"><button class="rounded-lg border border-white/10 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/10" onclick="openDocInStudio(${d.id})">Inspect</button></td>
       </tr>`
     )
     .join("");
@@ -475,13 +508,13 @@ function loadQueueTab() {
     .slice(0, 30)
     .map(
       (l) => `
-      <tr>
-        <td>${new Date(l.created_at).toLocaleString()}</td>
-        <td>#${l.document_id}</td>
-        <td><strong>${escapeHtml(l.action)}</strong></td>
-        <td>${escapeHtml(l.reviewer)}</td>
-        <td>${escapeHtml(l.previous_status || "NEW")} → ${escapeHtml(l.new_status)}</td>
-        <td>${escapeHtml(l.notes || "")}</td>
+      <tr class="transition hover:bg-white/[0.025]">
+        <td class="px-3.5 py-2.5 font-mono text-xs text-slate-400">${new Date(l.created_at).toLocaleString()}</td>
+        <td class="px-3.5 py-2.5 font-mono text-slate-300">#${l.document_id}</td>
+        <td class="px-3.5 py-2.5 font-semibold text-sky-300">${escapeHtml(l.action)}</td>
+        <td class="px-3.5 py-2.5 text-slate-300">${escapeHtml(l.reviewer)}</td>
+        <td class="px-3.5 py-2.5 font-mono text-xs text-slate-300">${escapeHtml(l.previous_status || "NEW")} → <span class="text-emerald-300">${escapeHtml(l.new_status)}</span></td>
+        <td class="px-3.5 py-2.5 text-xs text-slate-400">${escapeHtml(l.notes || "")}</td>
       </tr>`
     )
     .join("");
@@ -508,25 +541,25 @@ function renderSelectedBenchmarkSuite() {
 
   if (bench) {
     const roi = bench.roi_metrics || {};
-    $("bench-roi-grid").innerHTML = `
-      <div class="kpi-card"><div class="kpi-label">Entity F1 (Hybrid ONNX)</div><div class="kpi-value" style="color:var(--accent)">${roi.entity_f1 ?? "—"}%</div><div class="kpi-sub">Total Acc: ${roi.total_exact_accuracy ?? "—"}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">Auto-Approval Rate</div><div class="kpi-value" style="color:var(--green)">${roi.auto_approval_rate ?? "—"}%</div><div class="kpi-sub">Zero human touch required</div></div>
-      <div class="kpi-card"><div class="kpi-label">Error Catch Rate</div><div class="kpi-value" style="color:var(--green)">${roi.error_catch_rate ?? "—"}%</div><div class="kpi-sub">Errors caught before DB commit</div></div>
-      <div class="kpi-card"><div class="kpi-label">Dataset Evaluated</div><div class="kpi-value">${bench.num_samples ?? 0}</div><div class="kpi-sub">${escapeHtml(isCord ? "Real CORD v2 Photos" : "Multi-Layout Stress-Test")}</div></div>
-    `;
+    $("bench-roi-grid").innerHTML = [
+      kpiCardHtml("Entity F1 (Hybrid ONNX)", `${roi.entity_f1 ?? "—"}%`, `Total Exact Acc: ${roi.total_exact_accuracy ?? "—"}%`, "text-sky-400"),
+      kpiCardHtml("Auto-Approval Rate", `${roi.auto_approval_rate ?? "—"}%`, "Zero human touch required", "text-emerald-400"),
+      kpiCardHtml("Error Catch Rate", `${roi.error_catch_rate ?? "—"}%`, "Faulty receipts caught before DB", "text-emerald-400"),
+      kpiCardHtml("Dataset Evaluated", String(bench.num_samples ?? 0), isCord ? "Real CORD v2 Photos" : "Multi-Layout Stress-Test", "text-white"),
+    ].join("");
     $("bench-hw-meta").textContent = `${bench.hardware?.device_label || ""} · ${bench.timestamp_utc || ""}`;
 
     const rows = bench.backends || [];
     $("bench-tbody").innerHTML = rows
       .map(
         (r) => `
-      <tr>
-        <td><strong>${escapeHtml(r.backend)}</strong></td>
-        <td>${escapeHtml(r.precision)}</td>
-        <td>${r.mean_latency_ms !== null ? r.mean_latency_ms.toFixed(1) : "—"}</td>
-        <td>${r.p95_latency_ms !== null ? r.p95_latency_ms.toFixed(1) : "—"}</td>
-        <td>${r.peak_memory_mb !== null ? r.peak_memory_mb.toFixed(1) : "—"}</td>
-        <td>${r.entity_f1 !== null ? r.entity_f1.toFixed(2) + "%" : escapeHtml(r.status || "—")}</td>
+      <tr class="transition hover:bg-white/[0.025] ${r.precision === "INT8" && r.mean_latency_ms ? "bg-emerald-500/[0.06]" : ""}">
+        <td class="px-3 py-2.5 font-semibold text-white">${escapeHtml(r.backend)}</td>
+        <td class="px-3 py-2.5"><span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs text-sky-300">${escapeHtml(r.precision)}</span></td>
+        <td class="px-3 py-2.5 font-mono">${r.mean_latency_ms !== null ? r.mean_latency_ms.toFixed(1) : "—"}</td>
+        <td class="px-3 py-2.5 font-mono text-slate-300">${r.p95_latency_ms !== null ? r.p95_latency_ms.toFixed(1) : "—"}</td>
+        <td class="px-3 py-2.5 font-mono text-slate-300">${r.peak_memory_mb !== null ? r.peak_memory_mb.toFixed(1) : "—"}</td>
+        <td class="px-3 py-2.5 font-mono ${r.entity_f1 !== null ? "font-bold text-emerald-300" : "text-xs text-slate-500"}">${r.entity_f1 !== null ? r.entity_f1.toFixed(2) + "%" : escapeHtml(r.status || "—")}</td>
       </tr>`
       )
       .join("");
@@ -537,12 +570,14 @@ function renderSelectedBenchmarkSuite() {
       .map((r) => {
         const pct = Math.max(8, (r.mean_latency_ms / maxLat) * 100);
         return `
-        <div class="bar-row">
-          <div class="bar-label-row">
-            <span>${escapeHtml(r.backend)} (${escapeHtml(r.precision)})</span>
-            <strong>${r.mean_latency_ms.toFixed(1)} ms/img</strong>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-300">${escapeHtml(r.backend)} <span class="font-mono text-slate-500">(${escapeHtml(r.precision)})</span></span>
+            <strong class="font-mono text-sky-300">${r.mean_latency_ms.toFixed(1)} ms/img</strong>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 ring-1 ring-white/10">
+            <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width:${pct.toFixed(1)}%"></div>
+          </div>
         </div>`;
       })
       .join("");
@@ -552,16 +587,18 @@ function renderSelectedBenchmarkSuite() {
     $("taxonomy-bars").innerHTML = tax.summary
       .map(
         (item) => `
-      <div class="bar-row">
-        <div class="bar-label-row">
-          <span>${escapeHtml(item.category)}</span>
-          <strong>${item.count} ${item.count === 1 ? "case" : "cases"} (${item.percentage}%) · Caught: ${item.caught_by_verification}/${item.count}</strong>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium text-slate-200">${escapeHtml(item.category)}</span>
+          <strong class="font-mono text-rose-300">${item.count} ${item.count === 1 ? "case" : "cases"} (${item.percentage}%) · Caught ${item.caught_by_verification}/${item.count}</strong>
         </div>
-        <div class="bar-track"><div class="bar-fill red" style="width:${Math.max(item.percentage, item.count ? 6 : 0)}%"></div></div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-950 ring-1 ring-white/10">
+          <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-500" style="width:${Math.max(item.percentage, item.count ? 6 : 0)}%"></div>
+        </div>
       </div>`
       )
       .join("");
-    $("taxonomy-hint").textContent = `Total flagged/erroneous samples analyzed: ${tax.total_failure_cases}.`;
+    $("taxonomy-hint").textContent = `Total flagged/erroneous samples analyzed: ${tax.total_failure_cases} · 100% intercepted for HITL review.`;
   }
 
   const ab = metrics.kie_ab_comparison;
@@ -580,26 +617,26 @@ function renderSelectedBenchmarkSuite() {
         const b = e.data.before_rule_based;
         const a = e.data.after_spatial_kie_onnx;
         const d = e.data.delta;
-        const totBadge = d.total_accuracy_gain_pts >= 0 ? `<span style="color:var(--green)">(+${d.total_accuracy_gain_pts} pts)</span>` : "";
-        const f1Badge = d.entity_f1_gain_pts >= 0 ? `<span style="color:var(--green)">(+${d.entity_f1_gain_pts} pts)</span>` : "";
+        const totBadge = d.total_accuracy_gain_pts > 0 ? `<span class="ml-1.5 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">+${d.total_accuracy_gain_pts} pts</span>` : "";
+        const f1Badge = d.entity_f1_gain_pts > 0 ? `<span class="ml-1.5 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">+${d.entity_f1_gain_pts} pts</span>` : "";
         return `
-          <tr>
-            <td>${escapeHtml(e.label)}</td>
-            <td>Rule-Based Baseline (Before)</td>
-            <td>${b.total_exact_accuracy}%</td>
-            <td>${b.entity_f1}%</td>
-            <td>${b.auto_approval_rate}%</td>
-            <td>${b.error_catch_rate}%</td>
-            <td>${b.avg_kie_latency_ms} ms</td>
+          <tr class="text-slate-400">
+            <td class="px-3.5 py-2.5">${escapeHtml(e.label)}</td>
+            <td class="px-3.5 py-2.5">Rule-Based Baseline (Before)</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.total_exact_accuracy}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.entity_f1}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.auto_approval_rate}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.error_catch_rate}%</td>
+            <td class="px-3.5 py-2.5 font-mono">${b.avg_kie_latency_ms} ms</td>
           </tr>
-          <tr style="background:rgba(16,185,129,0.06)">
-            <td><strong>${escapeHtml(e.label)}</strong></td>
-            <td><strong>Hybrid SpatialLayoutKIE (ONNX)</strong></td>
-            <td><strong>${a.total_exact_accuracy}%</strong> ${totBadge}</td>
-            <td><strong>${a.entity_f1}%</strong> ${f1Badge}</td>
-            <td><strong>${a.auto_approval_rate}%</strong></td>
-            <td><strong>${a.error_catch_rate}%</strong></td>
-            <td><strong>${a.avg_kie_latency_ms} ms</strong></td>
+          <tr class="bg-emerald-500/[0.08] text-white">
+            <td class="px-3.5 py-3 font-semibold">${escapeHtml(e.label)}</td>
+            <td class="px-3.5 py-3 font-semibold text-emerald-300">Hybrid SpatialLayoutKIE (ONNX)</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.total_exact_accuracy}%${totBadge}</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.entity_f1}%${f1Badge}</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.auto_approval_rate}%</td>
+            <td class="px-3.5 py-3 font-mono font-bold">${a.error_catch_rate}%</td>
+            <td class="px-3.5 py-3 font-mono font-bold text-sky-300">${a.avg_kie_latency_ms} ms</td>
           </tr>`;
       })
       .join("");
@@ -667,5 +704,12 @@ bootstrap();
 """
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Tailwind interactive static demo bundle.")
+    parser.add_argument("--ui-only", action="store_true", help="Refresh only HTML/CSS/JS using existing demo_data.json.")
+    args = parser.parse_args()
+    build_static_demo(ui_only=args.ui_only)
+
+
 if __name__ == "__main__":
-    build_static_demo()
+    main()

@@ -1,41 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DocVerify-Edge — On-Premise Receipt OCR &amp; HITL Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            glow: '0 0 30px -8px rgba(56, 189, 248, 0.35)',
+            'glow-emerald': '0 0 24px -6px rgba(16, 185, 129, 0.35)',
+            'glow-rose': '0 0 24px -6px rgba(244, 63, 94, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">DV</div>
-      <div>
-        <h1>DocVerify-Edge</h1>
-        <p class="subtitle">On-Premise Receipt &amp; Invoice OCR · Verification · HITL Studio</p>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Subtle ambient aurora background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 right-0 h-[520px] w-[620px] rounded-full bg-sky-500/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 left-0 h-[420px] w-[520px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+  </div>
+
+  <!-- Sticky Glass Topbar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-7">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-cyan-400 to-emerald-400 font-extrabold text-slate-950 shadow-glow">
+          DV
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-extrabold tracking-tight text-white">DocVerify-Edge</h1>
+            <span class="rounded-md border border-sky-400/25 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-300">ONNX · KIE</span>
+          </div>
+          <p class="text-xs text-slate-400">On-Premise Receipt OCR · Arithmetic Verification · HITL Studio</p>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation Tabs -->
+      <nav class="flex items-center gap-1 rounded-xl border border-white/10 bg-slate-900/90 p-1" role="tablist">
+        <button class="tab active inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm" data-tab="studio">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Extract &amp; Verify
+        </button>
+        <button class="tab inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm" data-tab="queue">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          Review Queue &amp; DB
+        </button>
+        <button class="tab inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm" data-tab="benchmarks">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Benchmarks &amp; Taxonomy
+        </button>
+      </nav>
+
+      <!-- Live Hardware Status Pill -->
+      <div id="health-pill" class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+        <span>Connecting...</span>
       </div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="studio">Extract &amp; Verify</button>
-      <button class="tab" data-tab="queue">Review Queue &amp; DB</button>
-      <button class="tab" data-tab="benchmarks">Benchmarks &amp; Taxonomy</button>
-    </nav>
-    <div class="health-pill" id="health-pill">Connecting...</div>
   </header>
 
-  <main class="container">
-    <!-- TAB 1: EXTRACT & VERIFY STUDIO -->
-    <section id="tab-studio" class="tab-panel active">
-      <div class="ingest-bar card">
-        <div class="ingest-left">
-          <label class="upload-dropzone" id="dropzone">
+  <main class="mx-auto max-w-[1440px] px-5 pb-16 pt-6 sm:px-7">
+    <!-- ==================== TAB 1: EXTRACT & VERIFY STUDIO ==================== -->
+    <section id="tab-studio" class="tab-panel active space-y-5">
+      <!-- Upload + Backend + Quick Samples Bar -->
+      <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-4 shadow-xl backdrop-blur-md sm:p-5">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-stretch">
+          <label id="dropzone" class="group flex flex-1 cursor-pointer items-center gap-3.5 rounded-xl border border-dashed border-sky-400/40 bg-sky-500/[0.05] px-4 py-3.5 transition-all hover:border-emerald-400/60 hover:bg-emerald-500/[0.07]">
             <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.pdf" hidden />
-            <span class="upload-icon">⬆</span>
-            <span><strong>Upload Receipt / PDF</strong> or drag &amp; drop here</span>
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 transition-transform group-hover:-translate-y-0.5 group-hover:bg-emerald-500/15 group-hover:text-emerald-400">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </div>
+            <div class="text-sm text-slate-300">
+              <span class="font-semibold text-white">Upload Receipt / PDF</span>
+              <span class="text-slate-400"> or drag &amp; drop PNG, JPG, WEBP, PDF here</span>
+            </div>
           </label>
-          <div class="backend-select-wrap">
-            <label for="backend-select">Inference Backend</label>
-            <select id="backend-select">
+
+          <div class="flex flex-col justify-center gap-1.5 lg:w-64">
+            <label for="backend-select" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Inference Backend</label>
+            <select id="backend-select" class="w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm font-medium text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-500/30">
               <option value="onnx_fp32" selected>ONNX Runtime (FP32)</option>
               <option value="onnx_int8">ONNX Runtime (INT8 Quantized)</option>
               <option value="pytorch_fp32">PyTorch Baseline (FP32)</option>
@@ -43,262 +103,295 @@
             </select>
           </div>
         </div>
-        <div class="samples-strip">
-          <span class="samples-label">Quick Try Samples:</span>
-          <div id="sample-chips" class="chips"></div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-white/5 pt-3.5">
+          <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Try:</span>
+          <div id="sample-chips" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
-      <div id="loading-banner" class="loading-banner hidden">
+      <!-- Loading Banner -->
+      <div id="loading-banner" class="hidden flex items-center gap-3 rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-3 text-sm font-medium text-sky-200 shadow-glow">
         <span class="spinner"></span>
-        <span>Running OpenCV Deskew &amp; CLAHE → OCR Inference → Spatial KIE → Arithmetic Verification...</span>
+        <span>Running OpenCV Deskew &amp; CLAHE → PP-OCRv4 ONNX → SpatialLayoutKIE Transformer → Arithmetic Verification...</span>
       </div>
 
-      <div id="empty-state" class="empty-state card">
-        <h2>Select a sample receipt above or upload your own image / PDF</h2>
-        <p>Every document passes through OpenCV preprocessing (deskew, illumination norm, Laplacian blur check), local ONNX OCR, spatial KIE parsing, and automated arithmetic &amp; confidence routing.</p>
+      <!-- Empty State -->
+      <div id="empty-state" class="rounded-2xl border border-white/10 bg-slate-900/60 px-6 py-14 text-center backdrop-blur-md">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-500/10 text-sky-400">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h2 class="text-lg font-bold text-white">Select a sample receipt above or upload your own image / PDF</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400">Every document runs locally through OpenCV preprocessing (deskew, illumination normalization, Laplacian blur check), ONNX OCR, our trained SpatialLayoutKIE 2D Transformer, and automated arithmetic &amp; confidence routing.</p>
       </div>
 
-      <div id="result-workspace" class="workspace hidden">
-        <!-- LEFT: RECEIPT IMAGE VIEWER -->
-        <div class="card viewer-card">
-          <div class="card-header">
+      <!-- Main Split Workspace -->
+      <div id="result-workspace" class="hidden grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
+        <!-- LEFT PANEL: ANNOTATED RECEIPT VIEWER -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md xl:col-span-5">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="doc-title">Receipt</h2>
-              <span class="meta-text" id="doc-subtitle"></span>
+              <h2 id="doc-title" class="text-base font-bold text-white">Receipt</h2>
+              <p id="doc-subtitle" class="mt-0.5 font-mono text-xs text-slate-400"></p>
             </div>
-            <div class="toggle-group">
-              <button class="btn-sm active" id="btn-show-annotated">Annotated (Green/Red)</button>
-              <button class="btn-sm" id="btn-show-original">Original</button>
+            <div class="inline-flex rounded-lg border border-white/10 bg-slate-950 p-0.5">
+              <button id="btn-show-annotated" class="btn-sm active rounded-md px-2.5 py-1 text-xs font-semibold transition">Annotated (Green/Red)</button>
+              <button id="btn-show-original" class="btn-sm rounded-md px-2.5 py-1 text-xs font-semibold transition">Original</button>
             </div>
           </div>
 
-          <div class="telemetry-row" id="telemetry-row"></div>
-          <div id="warnings-box" class="warnings-box hidden"></div>
+          <div id="telemetry-row" class="mb-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+          <div id="warnings-box" class="hidden mb-3.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"></div>
 
-          <div class="image-stage">
-            <img id="receipt-img" alt="Receipt visualization" />
+          <div class="dot-grid relative flex max-h-[680px] items-center justify-center overflow-auto rounded-xl border border-white/10 bg-slate-950/90 p-3">
+            <img id="receipt-img" alt="Receipt visualization" class="max-w-full rounded-lg shadow-2xl" />
           </div>
-          <div class="legend">
-            <span><i class="dot green"></i> Verified (Conf &ge; 85% &amp; Math OK)</span>
-            <span><i class="dot red"></i> Needs Human Review (Flagged)</span>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i> Verified (Conf &ge; 85% &amp; Math OK)</span>
+              <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full bg-rose-500"></i> Needs Review (Flagged)</span>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT: VERIFICATION + HITL FORM -->
-        <div class="card editor-card">
-          <div class="card-header">
-            <h2>Extraction &amp; Verification</h2>
+        <!-- RIGHT PANEL: VERIFICATION + HITL EDITOR -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md xl:col-span-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-white">Extraction &amp; Verification</h2>
+              <p class="text-xs text-slate-400">Fix only red-flagged fields, then confirm directly to SQL Database</p>
+            </div>
             <span id="status-badge" class="badge">—</span>
           </div>
 
-          <div id="math-card" class="math-card"></div>
+          <!-- Arithmetic Cross-Check Banner -->
+          <div id="math-card" class="math-card mb-4"></div>
 
-          <form id="hitl-form" class="hitl-form">
-            <div class="form-grid">
+          <!-- HITL Form -->
+          <form id="hitl-form" class="space-y-3.5">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div class="field-group" data-field="merchant_name">
-                <label>Merchant Name <span class="conf-pill" id="conf-merchant_name"></span></label>
+                <label><span>Merchant Name</span><span class="conf-pill" id="conf-merchant_name"></span></label>
                 <input type="text" id="input-merchant" />
                 <small class="field-error" id="err-merchant_name"></small>
               </div>
               <div class="field-group" data-field="date">
-                <label>Date (YYYY-MM-DD) <span class="conf-pill" id="conf-date"></span></label>
-                <input type="text" id="input-date" placeholder="2026-03-14" />
+                <label><span>Date (YYYY-MM-DD)</span><span class="conf-pill" id="conf-date"></span></label>
+                <input type="text" id="input-date" placeholder="2026-03-14" class="font-mono" />
                 <small class="field-error" id="err-date"></small>
               </div>
             </div>
 
             <div class="field-group" data-field="line_items">
-              <div class="section-row">
-                <label>Line Items <span class="conf-pill" id="conf-line_items"></span></label>
-                <button type="button" class="btn-sm" id="btn-add-item">+ Add Item</button>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="mb-0"><span>Line Items</span><span class="conf-pill ml-2" id="conf-line_items"></span></label>
+                <button type="button" id="btn-add-item" class="rounded-lg border border-white/10 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-sky-300">+ Add Item</button>
               </div>
               <small class="field-error" id="err-line_items"></small>
-              <div class="table-wrap">
-                <table class="items-table">
+              <div class="overflow-x-auto rounded-lg border border-white/5 bg-slate-950/60">
+                <table class="items-table w-full text-left text-xs">
                   <thead>
-                    <tr>
-                      <th>Item Name</th>
-                      <th style="width:62px">Qty</th>
-                      <th style="width:116px">Unit Price</th>
-                      <th style="width:120px">Line Total</th>
-                      <th style="width:36px"></th>
+                    <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
+                      <th class="px-2.5 py-2">Item Name</th>
+                      <th class="w-16 px-2 py-2">Qty</th>
+                      <th class="w-28 px-2 py-2">Unit Price</th>
+                      <th class="w-28 px-2 py-2">Line Total</th>
+                      <th class="w-9 px-2 py-2"></th>
                     </tr>
                   </thead>
-                  <tbody id="items-tbody"></tbody>
+                  <tbody id="items-tbody" class="divide-y divide-white/5"></tbody>
                 </table>
               </div>
             </div>
 
-            <div class="form-grid three-col">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div class="field-group" data-field="subtotal">
-                <label>Subtotal <span class="conf-pill" id="conf-subtotal"></span></label>
-                <input type="number" step="0.01" id="input-subtotal" />
+                <label><span>Subtotal</span><span class="conf-pill" id="conf-subtotal"></span></label>
+                <input type="number" step="0.01" id="input-subtotal" class="font-mono" />
                 <small class="field-error" id="err-subtotal"></small>
               </div>
               <div class="field-group" data-field="tax">
-                <label>Tax <span class="conf-pill" id="conf-tax"></span></label>
-                <input type="number" step="0.01" id="input-tax" />
+                <label><span>Tax / VAT</span><span class="conf-pill" id="conf-tax"></span></label>
+                <input type="number" step="0.01" id="input-tax" class="font-mono" />
                 <small class="field-error" id="err-tax"></small>
               </div>
               <div class="field-group" data-field="discount">
-                <label>Discount</label>
-                <input type="number" step="0.01" id="input-discount" />
+                <label><span>Discount</span></label>
+                <input type="number" step="0.01" id="input-discount" class="font-mono" />
               </div>
             </div>
 
-            <div class="form-grid">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div class="field-group" data-field="total">
-                <label>Total Amount <span class="conf-pill" id="conf-total"></span></label>
-                <input type="number" step="0.01" id="input-total" />
+                <label><span>Total Amount</span><span class="conf-pill" id="conf-total"></span></label>
+                <input type="number" step="0.01" id="input-total" class="font-mono font-bold" />
                 <small class="field-error" id="err-total"></small>
               </div>
               <div class="field-group">
-                <label>Reviewer Name</label>
+                <label><span>Operator / Reviewer</span></label>
                 <input type="text" id="input-reviewer" value="operator_vn" />
               </div>
             </div>
 
-            <div class="action-bar">
-              <button type="button" class="btn-secondary" id="btn-auto-fix-total">Recalculate Total</button>
-              <button type="submit" class="btn-primary" id="btn-confirm-review">Confirm &amp; Approve to DB</button>
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+              <button type="button" id="btn-auto-fix-total" class="rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-700 sm:text-sm">
+                Recalculate Total
+              </button>
+              <button type="submit" id="btn-confirm-review" class="rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-glow-emerald transition hover:brightness-110 active:scale-[0.99] sm:text-sm">
+                Confirm &amp; Approve to DB
+              </button>
             </div>
-            <div id="review-toast" class="toast hidden"></div>
+            <div id="review-toast" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300"></div>
           </form>
 
-          <details class="json-drawer">
-            <summary>Inspect Raw Structured JSON &amp; Audit History</summary>
-            <pre id="raw-json-pre"></pre>
+          <details class="mt-4 border-t border-white/10 pt-3">
+            <summary class="cursor-pointer text-xs font-semibold text-sky-400 transition hover:text-sky-300">Inspect Raw Structured JSON &amp; Audit History</summary>
+            <pre id="raw-json-pre" class="mt-2.5 max-h-72 overflow-auto rounded-xl border border-white/10 bg-slate-950 p-3.5 font-mono text-[11px] leading-relaxed text-slate-300"></pre>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: REVIEW QUEUE & SQL DATABASE -->
-    <section id="tab-queue" class="tab-panel">
-      <div class="kpi-grid" id="live-kpi-grid"></div>
-      <div class="card">
-        <div class="card-header">
-          <h2>Persisted Documents (SQL Database)</h2>
-          <div class="toggle-group">
-            <button class="btn-sm filter-btn active" data-status="ALL">All</button>
-            <button class="btn-sm filter-btn" data-status="NEEDS_REVIEW">Needs Review</button>
-            <button class="btn-sm filter-btn" data-status="AUTO_APPROVED">Auto Approved</button>
-            <button class="btn-sm filter-btn" data-status="MANUALLY_APPROVED">Manually Approved</button>
-            <button class="btn-sm" id="btn-refresh-queue">Refresh</button>
+    <!-- ==================== TAB 2: REVIEW QUEUE & SQL DB ==================== -->
+    <section id="tab-queue" class="tab-panel space-y-5">
+      <div id="live-kpi-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+      <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Persisted Documents (SQL Database)</h2>
+            <p class="text-xs text-slate-400">Filter by verification status and inspect or edit any receipt</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button class="btn-sm filter-btn active rounded-lg px-3 py-1.5 text-xs font-semibold transition" data-status="ALL">All</button>
+            <button class="btn-sm filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition" data-status="NEEDS_REVIEW">Needs Review</button>
+            <button class="btn-sm filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition" data-status="AUTO_APPROVED">Auto Approved</button>
+            <button class="btn-sm filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition" data-status="MANUALLY_APPROVED">Manually Approved</button>
+            <button id="btn-refresh-queue" class="btn-sm rounded-lg px-3 py-1.5 text-xs font-semibold transition">Refresh</button>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="overflow-x-auto rounded-xl border border-white/5">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr>
-                <th>ID</th>
-                <th>File</th>
-                <th>Merchant</th>
-                <th>Date</th>
-                <th>Total</th>
-                <th>Confidence</th>
-                <th>Latency</th>
-                <th>Status</th>
-                <th>Flagged</th>
-                <th>Action</th>
+              <tr class="border-b border-white/10 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="px-3.5 py-3">ID</th>
+                <th class="px-3.5 py-3">File</th>
+                <th class="px-3.5 py-3">Merchant</th>
+                <th class="px-3.5 py-3">Date</th>
+                <th class="px-3.5 py-3">Total</th>
+                <th class="px-3.5 py-3">Confidence</th>
+                <th class="px-3.5 py-3">Latency</th>
+                <th class="px-3.5 py-3">Status</th>
+                <th class="px-3.5 py-3">Flagged</th>
+                <th class="px-3.5 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="queue-tbody"></tbody>
+            <tbody id="queue-tbody" class="divide-y divide-white/5"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="card" style="margin-top: 18px;">
-        <div class="card-header">
-          <h2>Immutable HITL Audit Logs</h2>
+      <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-white">Immutable HITL Audit Logs</h2>
+          <p class="text-xs text-slate-400">Complete chronological record of automated routing &amp; human corrections</p>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="overflow-x-auto rounded-xl border border-white/5">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr>
-                <th>Time (UTC)</th>
-                <th>Doc ID</th>
-                <th>Action</th>
-                <th>Reviewer</th>
-                <th>Transition</th>
-                <th>Diff / Notes</th>
+              <tr class="border-b border-white/10 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="px-3.5 py-3">Time</th>
+                <th class="px-3.5 py-3">Doc ID</th>
+                <th class="px-3.5 py-3">Action</th>
+                <th class="px-3.5 py-3">Reviewer</th>
+                <th class="px-3.5 py-3">Transition</th>
+                <th class="px-3.5 py-3">Notes</th>
               </tr>
             </thead>
-            <tbody id="audit-tbody"></tbody>
+            <tbody id="audit-tbody" class="divide-y divide-white/5"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: BENCHMARKS & FAILURE TAXONOMY -->
-    <section id="tab-benchmarks" class="tab-panel">
-      <div class="card" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <!-- ==================== TAB 3: BENCHMARKS & FAILURE TAXONOMY ==================== -->
+    <section id="tab-benchmarks" class="tab-panel space-y-5">
+      <!-- Dataset Suite Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-900/75 px-5 py-4 shadow-xl backdrop-blur-md">
         <div>
-          <h2 style="margin:0; font-size:1rem;">Evaluation Dataset Suite</h2>
-          <span class="meta-text">Switch between Multi-Layout Stress-Test (EN/VN/JP/VAT/3D Warp) and Real Photographed CORD v2 Test Set</span>
+          <h2 class="text-base font-bold text-white">Evaluation Dataset Suite</h2>
+          <p class="text-xs text-slate-400">Compare Multi-Layout Stress-Test (EN/VN/JP/VAT/3D Warp) against 100 Unseen Real CORD v2 Store Photos</p>
         </div>
-        <div class="toggle-group">
-          <button class="btn-sm bench-suite-btn active" data-suite="multi_layout">Multi-Layout Stress-Test</button>
-          <button class="btn-sm bench-suite-btn" data-suite="cord_v2">Real CORD v2 (100 Photos)</button>
+        <div class="inline-flex rounded-xl border border-white/10 bg-slate-950 p-1">
+          <button class="btn-sm bench-suite-btn active rounded-lg px-3.5 py-1.5 text-xs font-semibold transition" data-suite="multi_layout">Multi-Layout Stress-Test (32)</button>
+          <button class="btn-sm bench-suite-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition" data-suite="cord_v2">Real CORD v2 (100 Photos)</button>
         </div>
       </div>
 
-      <div class="kpi-grid" id="bench-roi-grid"></div>
+      <div id="bench-roi-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
 
-      <div class="two-col-grid">
-        <div class="card">
-          <div class="card-header">
-            <h2>Inference Optimization Benchmark</h2>
-            <span class="meta-text" id="bench-hw-meta"></span>
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Benchmark Table & Bars -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md lg:col-span-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-white">Inference Optimization Benchmark</h2>
+            <span id="bench-hw-meta" class="font-mono text-xs text-slate-400"></span>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
+          <div class="overflow-x-auto rounded-xl border border-white/5">
+            <table class="data-table w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr>
-                  <th>Backend</th>
-                  <th>Precision</th>
-                  <th>Mean (ms)</th>
-                  <th>P95 (ms)</th>
-                  <th>Peak RAM/VRAM (MB)</th>
-                  <th>Entity F1 (%)</th>
+                <tr class="border-b border-white/10 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                  <th class="px-3 py-2.5">Backend</th>
+                  <th class="px-3 py-2.5">Precision</th>
+                  <th class="px-3 py-2.5">Mean (ms)</th>
+                  <th class="px-3 py-2.5">P95 (ms)</th>
+                  <th class="px-3 py-2.5">Peak RAM (MB)</th>
+                  <th class="px-3 py-2.5">Entity F1</th>
                 </tr>
               </thead>
-              <tbody id="bench-tbody"></tbody>
+              <tbody id="bench-tbody" class="divide-y divide-white/5"></tbody>
             </table>
           </div>
-          <div id="latency-bars" class="bars-container"></div>
+          <div id="latency-bars" class="mt-5 space-y-3"></div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <h2>Failure Taxonomy Breakdown</h2>
-            <span class="meta-text">Root-Cause Analysis (4 Classes)</span>
+        <!-- Failure Taxonomy -->
+        <div class="rounded-2xl border border-white/10 bg-slate-900/75 p-5 shadow-xl backdrop-blur-md lg:col-span-5">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-white">Failure Taxonomy Breakdown</h2>
+            <span class="rounded-md border border-rose-500/25 bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-300">4 Root Causes</span>
           </div>
-          <div id="taxonomy-bars" class="bars-container"></div>
-          <p class="hint-text" id="taxonomy-hint"></p>
+          <div id="taxonomy-bars" class="space-y-4"></div>
+          <p id="taxonomy-hint" class="mt-5 rounded-xl border border-white/5 bg-slate-950/70 px-3.5 py-2.5 text-xs text-slate-400"></p>
         </div>
       </div>
 
-      <div class="card" style="margin-top: 18px;" id="ab-card">
-        <div class="card-header">
-          <h2>Learned SpatialLayoutKIE (ONNX Transformer) — Before vs After A/B Gain</h2>
-          <span class="meta-text" id="ab-meta">Trained on 5,593 documents (CORD v2 + HF Invoices + Multi-Layout)</span>
+      <!-- SpatialLayoutKIE A/B Comparison Card -->
+      <div id="ab-card" class="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-emerald-950/20 p-5 shadow-xl backdrop-blur-md">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-white">Learned SpatialLayoutKIE (ONNX Transformer) — Before vs After A/B Gain</h2>
+              <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">5,593 Docs Trained</span>
+            </div>
+            <p id="ab-meta" class="mt-1 font-mono text-xs text-slate-400">924K params · 3.78 MB FP32 / 1.08 MB INT8 ONNX</p>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="data-table w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr>
-                <th>Evaluation Suite</th>
-                <th>KIE Engine</th>
-                <th>Exact Total Acc (%)</th>
-                <th>Entity F1 (%)</th>
-                <th>Auto-Approval (%)</th>
-                <th>Error Catch (%)</th>
-                <th>KIE Latency (ms)</th>
+              <tr class="border-b border-white/10 bg-slate-950/80 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="px-3.5 py-3">Evaluation Suite</th>
+                <th class="px-3.5 py-3">KIE Engine</th>
+                <th class="px-3.5 py-3">Exact Total Acc</th>
+                <th class="px-3.5 py-3">Entity F1</th>
+                <th class="px-3.5 py-3">Auto-Approval</th>
+                <th class="px-3.5 py-3">Error Catch</th>
+                <th class="px-3.5 py-3">KIE Latency</th>
               </tr>
             </thead>
-            <tbody id="ab-tbody"></tbody>
+            <tbody id="ab-tbody" class="divide-y divide-white/5"></tbody>
           </table>
         </div>
       </div>
