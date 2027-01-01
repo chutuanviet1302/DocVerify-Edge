@@ -105,7 +105,8 @@ def deploy_to_hf_space(
     username = user_info["name"]
     repo_id = f"{username}/{space_name}"
     space_url = f"https://huggingface.co/spaces/{repo_id}"
-    direct_url = f"https://{username.lower().replace('_', '-')}-{space_name.lower().replace('_', '-')}.hf.space"
+    suffix = "static.hf.space" if sdk == "static" else "hf.space"
+    direct_url = f"https://{username.lower().replace('_', '-')}-{space_name.lower().replace('_', '-')}.{suffix}"
 
     print(f"[HF Spaces] Authenticated as '{username}'. Creating/updating {sdk} Space: {repo_id}", flush=True)
     api.create_repo(
