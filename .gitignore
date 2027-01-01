@@ -18,6 +18,7 @@ htmlcov/
 data/uploads/
 data/cord_v2/
 data/kie_corpus/
+docs/demo/
 data/docverify.db
 data/docverify.db-*
 artifacts/models/*.onnx

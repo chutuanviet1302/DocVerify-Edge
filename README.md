@@ -2,11 +2,15 @@
 
 **On-Premise Receipt & Invoice OCR Extraction, Arithmetic Verification, and Human-in-the-Loop (HITL) Review System** — engineered to run 100% locally on commodity edge hardware (**NVIDIA GTX 1650 4GB VRAM** or CPU) with zero third-party API dependencies.
 
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Hugging%20Face%20Spaces-FFD21E?logo=huggingface&logoColor=000)](https://chuoreki1302-docverify-edge.hf.space)
 [![CI](https://github.com/chutuanviet1302/DocVerify-Edge/actions/workflows/ci.yml/badge.svg)](https://github.com/chutuanviet1302/DocVerify-Edge/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](#quickstart)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI%20%2B%20Pydantic%20v2-009688)](#api-endpoints)
 [![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime%20%7C%20TensorRT-blue)](#inference-optimization-benchmarks)
 [![Deploy to Render](https://img.shields.io/badge/Deploy-Render%20Blueprint-46E3B7?logo=render)](https://render.com/deploy?repo=https://github.com/chutuanviet1302/DocVerify-Edge)
+
+> **Live Interactive Demo (24/7 Public HTTPS):** https://chuoreki1302-docverify-edge.hf.space  
+> **Hugging Face Space:** https://huggingface.co/spaces/ChuOreki1302/DocVerify-Edge
 
 ---
 
